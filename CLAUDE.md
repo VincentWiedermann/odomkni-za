@@ -6,7 +6,7 @@ Mestská hra pre prvákov: účastník dostane „Kartu objaviteľa“, navští
 na každej splní úlohu a získa nálepku. Kto splní všetky ako prvý, vyhráva (cena 200 €, zatiaľ nepotvrdená).
 Pracovný názov bol „SpotPass“, finálny názov je „Odomkni Žilinu“.
 
-Potvrdené inštitúcie: Nová synagóga, Považská galéria, Rosenfeldov palác, Mestské divadlo, Dom umenia Fatra.
+Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldov palác, Mestské divadlo, Dom umenia Fatra.
 
 ## O používateľovi
 - Má všeobecné technické znalosti, ale neprogramuje. Vysvetľuj zrozumiteľne a stručne, po slovensky.
@@ -47,5 +47,5 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria, Rosenfeldov palá
 - Doména bude pravdepodobne `odomkniza.sk` (zatiaľ nekúpená). Hosting zatiaľ nevybraný, zvažuje sa aj GitHub Pages.
 
 ## Ešte chýba
-Presné súradnice a popisy inštitúcií, pravidlá, termín, odkaz na registračný formulár, kontakty,
+Presné súradnice inštitúcií, podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, odkaz na registračný formulár, kontakty,
 ochrana osobných údajov, anglický a ukrajinský preklad.
