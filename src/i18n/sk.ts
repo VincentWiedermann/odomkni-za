@@ -33,7 +33,7 @@ export default {
         { h: 'Víťaz', p: 'Vyhráva ten, kto v najkratšom čase splní všetky úlohy a odovzdá vyplnenú kartu.' }] },
     rules: { title: 'Pravidlá', lead: 'Úplné pravidlá zverejníme pred začiatkom hry.',
       sections: ['Termín a čas', 'Registrácia a podmienky účasti', 'Poradie stanovíšť', 'Kontrola odpovedí a meranie času', 'Vyhodnotenie a rovnaký čas', 'Strata karty', 'Technické problémy', 'Diskvalifikácia'].map(h => ({ h, p: todo })) },
-    map: { title: 'Mapa', lead: 'Všetky stanovištia na jednom mieste. Súradnice sú zatiaľ orientačné.', sections: [] },
+    map: { title: 'Mapa', lead: 'Všetky stanovištia na jednom mieste.', sections: [] },
     institutions: { title: 'Inštitúcie', lead: 'Kultúrne inštitúcie, ktoré sa do hry zapojili.', sections: [] },
     register: { title: 'Registrácia', lead: 'Registračný formulár pripravujeme.', sections: [{ h: 'Osobné údaje', p: 'Informácie o ich spracovaní doplníme po dohode s univerzitou.' }] },
     partners: { title: 'Partneri', lead: 'Ďakujeme inštitúciám, ktoré hru podporujú.', sections: [] },
