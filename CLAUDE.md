@@ -27,7 +27,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - `src/i18n/sk.ts`: slovenské texty, referenčný jazyk.
 - `src/i18n/en.ts`, `uk.ts`: zatiaľ zástupné texty cez `placeholderLanguage` (krátke UK popisy menu treba overiť rodeným hovorcom).
 - `src/i18n/placeholder.ts`: pomocník `placeholderLanguage` (nadpis + zástupný text pre nepreložené jazyky).
-- `src/i18n/index.ts`: slovník jazykov a funkcia `href()`.
+- `src/i18n/index.ts`: slovník jazykov a funkcie `href()` (odkaz na stránku), `asset()` (súbor z `public/`), `route()` (cesta bez predpony, len pre `getStaticPaths`).
 - `src/data/institutions.ts`: inštitúcie (slug, názov, súradnice – zatiaľ orientačné, popis podľa jazyka).
 - `src/layouts/Base.astro`: hlavička, mobilné bočné menu, prepínač jazykov SK/EN/UK, päta.
 - `src/pages/[...slug].astro`: všetky stránky a detaily inštitúcií pre všetky jazyky.
@@ -36,7 +36,8 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - `public/logo.png`, `public/favicon.png`, `public/stickers/<slug>.webp` (480×480, okrúhle, priehľadné pozadie).
 
 ## Konvencie
-- Adresy vždy končia lomkou (`trailingSlash: 'always'`), interné odkazy tvor cez `href()`.
+- Adresy vždy končia lomkou (`trailingSlash: 'always'`), interné odkazy tvor cez `href()`, obrázky z `public/` cez `asset()`.
+  Nikdy nepíš cestu začínajúcu `/` natvrdo: na GitHub Pages beží web v podpriečinku `/odomkni-za/` (build dostane `--base`).
 - Slovenčina je bez predpony, ostatné jazyky sú `/en/`, `/uk/`. Nepreložené jazyky majú `noindex`.
 - Brand: koralová `#FF4D5A`, tmavozelená `#1F3D2E`, pozadie `#F6F2EC`, šalviová `#A7B89A`, text `#2E2E2E`.
   Tlačidlá sú tmavozelené s koralovým tieňom (biely text na koralovej má slabý kontrast).
@@ -44,7 +45,8 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 
 ## Nasadenie
 - Cieľ: vlastný Debian server s nginx alebo bežný hosting (nahratie `dist/` cez FTP/SFTP). Návod je v README.
-- Doména bude pravdepodobne `odomkniza.sk` (zatiaľ nekúpená). Hosting zatiaľ nevybraný, zvažuje sa aj GitHub Pages.
+- Doména bude pravdepodobne `odomkniza.sk` (zatiaľ nekúpená). Zatiaľ beží na GitHub Pages: `.github/workflows/deploy.yml` builduje po každom pushe do `main`.
+- Test ako na GitHub Pages: `npm run build -- --base /odomkni-za`.
 
 ## Ešte chýba
 Presné súradnice inštitúcií, podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, odkaz na registračný formulár, kontakty,

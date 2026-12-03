@@ -60,7 +60,13 @@ HTTPS: `sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx`.
 
 ## Nasadenie na bežný hosting (FTP/SFTP)
 Zbuilduj web u seba a obsah priečinka `dist/` nahraj cez FTP/SFTP do koreňa webu.
-Web počíta s tým, že beží v koreni domény (nie v podpriečinku).
+Bežný `npm run build` počíta s tým, že web beží v koreni domény. Pre podpriečinok použi
+`npm run build -- --base /nazov-priecinka`.
+
+## Nasadenie na GitHub Pages
+Stačí `git push` do vetvy `main`. GitHub web sám zbuilduje a zverejní (`.github/workflows/deploy.yml`)
+na adrese `https://<používateľ>.github.io/odomkni-za/`. Predponu `/odomkni-za/` doplní build automaticky.
+Priebeh vidíš na GitHube v záložke **Actions**.
 
 ## Logo, nálepky, fonty
 - Logo: nahraď `public/logo.png` (a `public/favicon.png`). Výška v hlavičke sa nastavuje v `.logo img` v `global.css`.

@@ -3,7 +3,7 @@ import '@fontsource-variable/montserrat';
 import '@fontsource-variable/lora';
 import '../styles/global.css';
 import { site, slugs, languages } from '../config';
-import { dict, href } from '../i18n';
+import { dict, href, asset } from '../i18n';
 
 // lang = kód jazyka, title = nadpis v záložke, description = popis pre vyhľadávače,
 // rest = adresa stránky bez jazykovej predpony (pre prepínač jazykov)
@@ -22,11 +22,11 @@ const ready = languages.find(l => l.code === lang)?.ready ?? false;
   <title>{title}</title>
   {ready && description && <meta name="description" content={description} />}
   {(!ready || noindex) && <meta name="robots" content="noindex" />}
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/png" href={asset('favicon.png')} />
 </head>
 <body>
   <header class="top"><div class="wrap bar">
-    <a class="logo" href={href(lang)}><img src="/logo.png" alt={site.name} width="640" height="548" /></a>
+    <a class="logo" href={href(lang)}><img src={asset('logo.png')} alt={site.name} width="640" height="548" /></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.ui.menu}><span></span></button>
     <div class="overlay"></div>
     <nav id="menu" class="menu" aria-label={t.ui.menu}>
