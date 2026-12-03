@@ -58,7 +58,7 @@ server {
 ```
 HTTPS: `sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx`.
 
-## Nasadenie na WPS
+## Nasadenie na bežný hosting (FTP/SFTP)
 Zbuilduj web u seba a obsah priečinka `dist/` nahraj cez FTP/SFTP do koreňa webu.
 Web počíta s tým, že beží v koreni domény (nie v podpriečinku).
 

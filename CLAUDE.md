@@ -26,6 +26,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria, Rosenfeldov palá
 - `src/config.ts`: názov, cena, odkaz na formulár, e-mail, zoznam jazykov (`ready`), adresy stránok (`slugs`).
 - `src/i18n/sk.ts`: slovenské texty, referenčný jazyk.
 - `src/i18n/en.ts`, `uk.ts`: zatiaľ zástupné texty cez `placeholderLanguage` (krátke UK popisy menu treba overiť rodeným hovorcom).
+- `src/i18n/placeholder.ts`: pomocník `placeholderLanguage` (nadpis + zástupný text pre nepreložené jazyky).
 - `src/i18n/index.ts`: slovník jazykov a funkcia `href()`.
 - `src/data/institutions.ts`: inštitúcie (slug, názov, súradnice – zatiaľ orientačné, popis podľa jazyka).
 - `src/layouts/Base.astro`: hlavička, mobilné bočné menu, prepínač jazykov SK/EN/UK, päta.
