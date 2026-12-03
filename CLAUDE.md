@@ -1,0 +1,50 @@
+# Odomkni Žilinu – web projektu
+
+## O projekte
+Školský tímový projekt (Ústav mediamatiky a kultúrneho dedičstva, Žilinská univerzita).
+Mestská hra pre prvákov: účastník dostane „Kartu objaviteľa“, navštívi kultúrne inštitúcie v Žiline,
+na každej splní úlohu a získa nálepku. Kto splní všetky ako prvý, vyhráva (cena 200 €, zatiaľ nepotvrdená).
+Pracovný názov bol „SpotPass“, finálny názov je „Odomkni Žilinu“.
+
+Potvrdené inštitúcie: Nová synagóga, Považská galéria, Rosenfeldov palác, Mestské divadlo, Dom umenia Fatra.
+
+## O používateľovi
+- Má všeobecné technické znalosti, ale neprogramuje. Vysvetľuj zrozumiteľne a stručne, po slovensky.
+- Pred väčšou zmenou (nová knižnica, zmena štruktúry, mazanie súborov) najprv navrhni plán a počkaj na súhlas.
+- Po zmene spusti `npm run build` a over, že prejde bez chýb. Neodovzdávaj nič neotestované.
+- Commity rob s krátkym slovenským popisom. `git push` robí používateľ sám.
+
+## Technika
+- Astro 7 (statický web), Node.js >= 22.23.4. Výstup je priečinok `dist/`, na serveri netreba Node ani databázu.
+- Príkazy: `npm run dev` (http://localhost:4321/), `npm run build`, `npm run preview`.
+- Mapa: Leaflet + OpenStreetMap (bez API kľúča).
+- Fonty: `@fontsource-variable/montserrat` (nadpisy) a `lora` (text), lokálne, s cyrilikou.
+- Nové npm balíky pridávaj len keď je to naozaj potrebné; po zmene závislostí `npm audit`.
+- `npm audit fix --force` nespúšťaj bez súhlasu používateľa.
+
+## Štruktúra
+- `src/config.ts`: názov, cena, odkaz na formulár, e-mail, zoznam jazykov (`ready`), adresy stránok (`slugs`).
+- `src/i18n/sk.ts`: slovenské texty, referenčný jazyk.
+- `src/i18n/en.ts`, `uk.ts`: zatiaľ zástupné texty cez `placeholderLanguage` (krátke UK popisy menu treba overiť rodeným hovorcom).
+- `src/i18n/index.ts`: slovník jazykov a funkcia `href()`.
+- `src/data/institutions.ts`: inštitúcie (slug, názov, súradnice – zatiaľ orientačné, popis podľa jazyka).
+- `src/layouts/Base.astro`: hlavička, mobilné bočné menu, prepínač jazykov SK/EN/UK, päta.
+- `src/pages/[...slug].astro`: všetky stránky a detaily inštitúcií pre všetky jazyky.
+- `src/pages/404.astro`: stránka „nenašlo sa“.
+- `src/styles/global.css`: brand v bloku `:root`.
+- `public/logo.png`, `public/favicon.png`, `public/stickers/<slug>.webp` (480×480, okrúhle, priehľadné pozadie).
+
+## Konvencie
+- Adresy vždy končia lomkou (`trailingSlash: 'always'`), interné odkazy tvor cez `href()`.
+- Slovenčina je bez predpony, ostatné jazyky sú `/en/`, `/uk/`. Nepreložené jazyky majú `noindex`.
+- Brand: koralová `#FF4D5A`, tmavozelená `#1F3D2E`, pozadie `#F6F2EC`, šalviová `#A7B89A`, text `#2E2E2E`.
+  Tlačidlá sú tmavozelené s koralovým tieňom (biely text na koralovej má slabý kontrast).
+- Web musí fungovať na mobile (ľudia prídu cez QR kód). Kontroluj šírku 375 px, aby nič nepretŕčalo.
+
+## Nasadenie
+- Cieľ: vlastný Debian server s nginx alebo bežný hosting (nahratie `dist/` cez FTP/SFTP). Návod je v README.
+- Doména bude pravdepodobne `odomkniza.sk` (zatiaľ nekúpená). Hosting zatiaľ nevybraný, zvažuje sa aj GitHub Pages.
+
+## Ešte chýba
+Presné súradnice a popisy inštitúcií, pravidlá, termín, odkaz na registračný formulár, kontakty,
+ochrana osobných údajov, anglický a ukrajinský preklad.
