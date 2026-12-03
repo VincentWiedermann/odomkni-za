@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/lora';
+import '../styles/global.css';
+import { site, slugs, languages } from '../config';
+import { dict, href } from '../i18n';
+
+// lang = kód jazyka, title = nadpis v záložke, description = popis pre vyhľadávače,
+// rest = adresa stránky bez jazykovej predpony (pre prepínač jazykov)
+const { lang, title, description = '', rest = '', noindex = false } = Astro.props;
+const t = dict[lang];
+const link = (k: string) => ({ href: href(lang, slugs[k as keyof typeof slugs]), label: t.pages[k].title });
+const nav = t.ui.nav.map(link);
+const all = Object.keys(slugs).filter(k => k !== 'home').map(link);
+const ready = languages.find(l => l.code === lang)?.ready ?? false;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  {ready && description && <meta name="description" content={description} />}
+  {(!ready || noindex) && <meta name="robots" content="noindex" />}
+  <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <a class="logo" href={href(lang)}><img src="/logo.png" alt={site.name} width="640" height="548" /></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.ui.menu}><span></span></button>
+    <div class="overlay"></div>
+    <nav id="menu" class="menu" aria-label={t.ui.menu}>
+      {nav.map((n: any) => <a href={n.href}>{n.label}</a>)}
+      <a class="btn small" href={href(lang, slugs.register)}>{t.ui.register}</a>
+      <div class="langs" role="group" aria-label={t.ui.langs}>
+        {languages.map(l => <a href={href(l.code, rest)} lang={l.code} hreflang={l.code} title={l.label}
+          aria-current={l.code === lang ? 'true' : undefined}>{l.short}</a>)}
+      </div>
+    </nav>
+  </div></header>
+  <main><slot /></main>
+  <footer><div class="wrap">
+    <nav aria-label={site.name}>{all.map((n: any) => <a href={n.href}>{n.label}</a>)}</nav>
+    <p>{t.ui.footer}</p>
+  </div></footer>
+  <script>
+    // Bočné menu na mobile
+    const burger = document.querySelector('.burger')!, menu = document.getElementById('menu')!, overlay = document.querySelector('.overlay')!;
+    const set = (open: boolean) => {
+      menu.classList.toggle('open', open); overlay.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('lock', open);
+    };
+    burger.addEventListener('click', () => set(!menu.classList.contains('open')));
+    overlay.addEventListener('click', () => set(false));
+    menu.addEventListener('click', e => { if ((e.target as Element).closest('a')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); (burger as HTMLElement).focus(); } });
+    // Pri rozšírení okna na desktop sa panel zavrie, aby stránka neostala zamknutá
+    window.matchMedia('(min-width: 60.01rem)').addEventListener('change', e => { if (e.matches) set(false); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { institutions } from '../data/institutions';
+import { site, slugs, languages } from '../config';
+import { dict, href } from '../i18n';
+
+// Vytvorí všetky stránky vo všetkých jazykoch + detail každej inštitúcie
+export function getStaticPaths() {
+  const out: any[] = [];
+  for (const { code } of languages) {
+    const page = (rest: string, props: object) =>
+      out.push({ params: { slug: href(code, rest).replace(/^\/|\/$/g, '') || undefined }, props: { lang: code, rest, ...props } });
+    for (const [key, s] of Object.entries(slugs)) page(s, { key });
+    for (const i of institutions) page(`${slugs.institutions}/${i.slug}`, { key: 'detail', inst: i.slug });
+  }
+  return out;
+}
+
+const { lang, key, inst, rest } = Astro.props as any;
+const t = dict[lang];
+const url = (s = '') => href(lang, s);
+const instUrl = (slug: string) => url(`${slugs.institutions}/${slug}`);
+const desc = (x: any) => x.desc?.[lang] ?? t.ui.ph;
+const i: any = inst && institutions.find(x => x.slug === inst);
+const p: any = key === 'detail' ? { title: i.name, lead: desc(i), sections: [] } : t.pages[key];
+const sections: any[] = p.sections ?? [];
+const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: `/stickers/${x.slug}.webp`, url: instUrl(x.slug) }));
+---
+<Base lang={lang} rest={rest} title={key === 'home' ? site.name : `${p.title} | ${site.name}`} description={p.lead}>
+  {key === 'home' ? (<>
+    <section class="hero wrap">
+      <div>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.lead}</p>
+        <a class="btn" href={url(slugs.register)}>{t.ui.register}</a>
+      </div>
+      <div class="passport" aria-hidden="true">
+        {institutions.map(x => <img class="sticker" src={`/stickers/${x.slug}.webp`} alt="" width="480" height="480" />)}
+        <span class="slot"></span>
+      </div>
+    </section>
+    {p.steps && <section class="wrap"><h2>{p.stepsH}</h2>
+      <ol class="steps">{p.steps.map((s: any) => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol></section>}
+    {p.prize && <section class="wrap prize"><h2>{p.prize.h}</h2><p>{p.prize.p}</p></section>}
+  </>) : (
+    <section class="wrap page">
+      <h1>{p.title}</h1>
+      {p.lead && <p class="lead">{p.lead}</p>}
+      {key === 'faq'
+        ? sections.map(s => <details><summary>{s.h}</summary><p>{s.p}</p></details>)
+        : sections.map(s => <><h2>{s.h}</h2><p>{s.p}</p></>)}
+      {key === 'map' && <div id="map" data-points={JSON.stringify(pts)}></div>}
+      {(key === 'institutions' || key === 'partners') && (
+        <ul class="grid">{institutions.map(x => (
+          <li class="inst"><img class="sticker" src={`/stickers/${x.slug}.webp`} alt="" width="480" height="480" loading="lazy" />
+            <div><h2><a href={instUrl(x.slug)}>{x.name}</a></h2><p>{desc(x)}</p></div></li>))}
+        </ul>)}
+      {key === 'register' && <p><a class="btn" href={site.registerUrl}>{t.ui.formBtn}</a></p>}
+      {key === 'detail' && <>
+        <img class="sticker big" src={`/stickers/${i.slug}.webp`} alt="" width="480" height="480" />
+        <p><a href={url(slugs.institutions)}>{t.ui.back}</a></p></>}
+    </section>
+  )}
+</Base>
+
+<script>
+  // Mapa sa načíta len na stránke, kde je prvok #map
+  const el = document.getElementById('map');
+  if (el) {
+    const L = (await import('leaflet')).default;
+    await import('leaflet/dist/leaflet.css');
+    const pts: any[] = JSON.parse(el.dataset.points!);
+    const map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    for (const p of pts) {
+      const img = Object.assign(document.createElement('img'), { src: p.img, alt: '' });
+      const a = Object.assign(document.createElement('a'), { href: p.url, textContent: p.name });
+      L.marker([p.lat, p.lng], { title: p.name, alt: p.name, icon: L.divIcon({ className: 'pin', html: img, iconSize: [44, 44] }) })
+        .addTo(map).bindPopup(a);
+    }
+    map.fitBounds(pts.map(p => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 17 });
+    map.on('click', () => map.scrollWheelZoom.enable());
+  }
+</script>

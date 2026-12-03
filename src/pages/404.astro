@@ -1,0 +1,14 @@
+---
+// Stránka pre neexistujúcu adresu (server ju zobrazí pri chybe 404)
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+import { dict, defaultLang, href } from '../i18n';
+const t = dict[defaultLang].ui.notFound;
+---
+<Base lang={defaultLang} title={`${t.title} | ${site.name}`} noindex>
+  <section class="wrap page">
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <p><a class="btn" href={href(defaultLang)}>{t.home}</a></p>
+  </section>
+</Base>
