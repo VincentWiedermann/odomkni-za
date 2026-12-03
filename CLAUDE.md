@@ -28,7 +28,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - `src/i18n/en.ts`, `uk.ts`: zatiaľ zástupné texty cez `placeholderLanguage` (krátke UK popisy menu treba overiť rodeným hovorcom).
 - `src/i18n/placeholder.ts`: pomocník `placeholderLanguage` (nadpis + zástupný text pre nepreložené jazyky).
 - `src/i18n/index.ts`: slovník jazykov a funkcie `href()` (odkaz na stránku), `asset()` (súbor z `public/`), `route()` (cesta bez predpony, len pre `getStaticPaths`).
-- `src/data/institutions.ts`: inštitúcie (slug, názov, súradnice – zatiaľ orientačné, popis podľa jazyka).
+- `src/data/institutions.ts`: inštitúcie (slug, názov, GPS súradnice, `web` = hlavná stránka, popis podľa jazyka). Na mape aj v detaile sú z nich odkazy „Otvoriť na mape“ (Google Mapy) a „Webstránka inštitúcie“.
 - `src/layouts/Base.astro`: hlavička, mobilné bočné menu, prepínač jazykov SK/EN/UK, päta.
 - `src/pages/[...slug].astro`: všetky stránky a detaily inštitúcií pre všetky jazyky.
 - `src/pages/404.astro`: stránka „nenašlo sa“.
@@ -45,9 +45,9 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 
 ## Nasadenie
 - Cieľ: vlastný Debian server s nginx alebo bežný hosting (nahratie `dist/` cez FTP/SFTP). Návod je v README.
-- Doména bude pravdepodobne `odomkniza.sk` (zatiaľ nekúpená). Zatiaľ beží na GitHub Pages: `.github/workflows/deploy.yml` builduje po každom pushe do `main`.
+- Web beží na GitHub Pages s vlastnou doménou `odomkniza.site` (adresy bez predpony): `.github/workflows/deploy.yml` builduje po každom pushe do `main`.
 - Test ako na GitHub Pages: `npm run build -- --base /odomkni-za`.
 
 ## Ešte chýba
-Presné súradnice inštitúcií, podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, odkaz na registračný formulár, kontakty,
+Podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, odkaz na registračný formulár, kontakty,
 ochrana osobných údajov, anglický a ukrajinský preklad.

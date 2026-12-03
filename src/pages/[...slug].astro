@@ -24,7 +24,10 @@ const desc = (x: any) => x.desc?.[lang] ?? t.ui.ph;
 const i: any = inst && institutions.find(x => x.slug === inst);
 const p: any = key === 'detail' ? { title: i.name, lead: desc(i), sections: [] } : t.pages[key];
 const sections: any[] = p.sections ?? [];
-const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: asset(`stickers/${x.slug}.webp`), url: instUrl(x.slug) }));
+// Odkaz do Google Máp na presné súradnice inštitúcie
+const mapsUrl = (x: any) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`;
+const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: asset(`stickers/${x.slug}.webp`), url: instUrl(x.slug),
+  maps: mapsUrl(x), web: x.web }));
 ---
 <Base lang={lang} rest={rest} title={key === 'home' ? site.name : `${p.title} | ${site.name}`} description={p.lead}>
   {key === 'home' ? (<>
@@ -49,7 +52,7 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
       {key === 'faq'
         ? sections.map(s => <details><summary>{s.h}</summary><p>{s.p}</p></details>)
         : sections.map(s => <><h2>{s.h}</h2><p>{s.p}</p></>)}
-      {key === 'map' && <div id="map" data-points={JSON.stringify(pts)}></div>}
+      {key === 'map' && <div id="map" data-points={JSON.stringify(pts)} data-map-link={t.ui.mapLink} data-web-link={t.ui.webLink}></div>}
       {(key === 'institutions' || key === 'partners') && (
         <ul class="grid">{institutions.map(x => (
           <li class="inst"><img class="sticker" src={asset(`stickers/${x.slug}.webp`)} alt="" width="480" height="480" loading="lazy" />
@@ -58,6 +61,8 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
       {key === 'register' && <p><a class="btn" href={site.registerUrl}>{t.ui.formBtn}</a></p>}
       {key === 'detail' && <>
         <img class="sticker big" src={asset(`stickers/${i.slug}.webp`)} alt="" width="480" height="480" />
+        <p class="links"><a href={mapsUrl(i)} target="_blank" rel="noopener">{t.ui.mapLink}</a>
+          {i.web && <a href={i.web} target="_blank" rel="noopener">{t.ui.webLink}</a>}</p>
         <p><a href={url(slugs.institutions)}>{t.ui.back}</a></p></>}
     </section>
   )}
@@ -76,9 +81,18 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
     }).addTo(map);
     for (const p of pts) {
       const img = Object.assign(document.createElement('img'), { src: p.img, alt: '' });
-      const a = Object.assign(document.createElement('a'), { href: p.url, textContent: p.name });
+      // Vyskakovacie okienko: názov (detail inštitúcie) + odkaz do Google Máp + web inštitúcie
+      const box = Object.assign(document.createElement('div'), { className: 'popup' });
+      const link = (href: string, text: string, ext = false) => {
+        const a = Object.assign(document.createElement('a'), { href, textContent: text });
+        if (ext) { a.target = '_blank'; a.rel = 'noopener'; }
+        box.append(a);
+      };
+      link(p.url, p.name);
+      link(p.maps, el.dataset.mapLink!, true);
+      if (p.web) link(p.web, el.dataset.webLink!, true);
       L.marker([p.lat, p.lng], { title: p.name, alt: p.name, icon: L.divIcon({ className: 'pin', html: img, iconSize: [44, 44] }) })
-        .addTo(map).bindPopup(a);
+        .addTo(map).bindPopup(box);
     }
     map.fitBounds(pts.map(p => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 17 });
     map.on('click', () => map.scrollWheelZoom.enable());
