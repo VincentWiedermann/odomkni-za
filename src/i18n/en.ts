@@ -27,7 +27,7 @@ export default {
     about: { title: 'About', lead: `${site.name} (Unlock Žilina) helps first-year students find their way around Žilina and discover its cultural heritage through a game.`,
       sections: [
         { h: 'Why a game', p: 'Getting to know culture and history doesn’t have to be passive. A game turns it into an experience and a chance to meet new people.' },
-        { h: 'Who is behind it', p: 'Students of the Institute of Mediamatics and Cultural Heritage at the University of Žilina, together with the city’s cultural institutions.' }] },
+        { h: 'Who is behind it', p: 'Students of the Institute of Mediamatics and Cultural Heritage, University of Žilina, together with the city’s cultural institutions.' }] },
     how: { title: 'How it works', lead: 'Card, stations, tasks and stickers.',
       sections: [
         { h: 'The card', p: `Every participant gets an ${card} with spaces for stickers and a QR code linking to this website.` },
@@ -41,7 +41,7 @@ export default {
     partners: { title: 'Partners', lead: 'Thank you to the institutions supporting the game.', sections: [] },
     results: { title: 'Results', lead: 'Winners will be announced after the game ends.', sections: [] },
     faq: { title: 'FAQ', lead: '', sections: [
-      { h: 'Who can take part?', p: 'The game is mainly for first-year students of the Institute of Mediamatics and Cultural Heritage. Details will follow.' },
+      { h: 'Who can take part?', p: 'The game is mainly for first-year students of the Institute of Mediamatics and Cultural Heritage, University of Žilina. Details will follow.' },
       { h: 'Do I have to pay admission?', p: 'We are trying to arrange free or reduced admission. Details will follow.' },
       { h: 'What if I lose my card?', p: todo }] },
     contact: { title: 'Contact', lead: `Write to us: ${site.email}`, sections: [] },

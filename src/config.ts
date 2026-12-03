@@ -13,7 +13,7 @@ export const site = {
 // Texty jazyka sú v src/i18n/<code>.ts
 export const languages = [
   { code: 'sk', short: 'SK', label: 'Slovenčina', ready: true },
-  { code: 'en', short: 'EN', label: 'English', ready: false },
+  { code: 'en', short: 'EN', label: 'English', ready: true },
   { code: 'uk', short: 'UK', label: 'Українська', ready: false }
 ];
 
