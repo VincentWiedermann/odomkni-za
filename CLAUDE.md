@@ -25,8 +25,8 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 ## Štruktúra
 - `src/config.ts`: názov, cena, odkaz na formulár, e-mail, zoznam jazykov (`ready`), adresy stránok (`slugs`).
 - `src/i18n/sk.ts`: slovenské texty, referenčný jazyk.
-- `src/i18n/en.ts`, `uk.ts`: zatiaľ zástupné texty cez `placeholderLanguage` (krátke UK popisy menu treba overiť rodeným hovorcom).
-- `src/i18n/placeholder.ts`: pomocník `placeholderLanguage` (nadpis + zástupný text pre nepreložené jazyky).
+- `src/i18n/en.ts`, `uk.ts`: preklady `sk.ts` (rovnaká štruktúra). Pri zmene slovenského textu uprav aj ich. UK preklad je strojový, pred `ready: true` ho musí skontrolovať rodený hovorca.
+- `src/i18n/placeholder.ts`: pomocník `placeholderLanguage` pre budúci nový jazyk bez prekladu (EN a UK ho už nepoužívajú).
 - `src/i18n/index.ts`: slovník jazykov a funkcie `href()` (odkaz na stránku), `asset()` (súbor z `public/`), `route()` (cesta bez predpony, len pre `getStaticPaths`).
 - `src/data/institutions.ts`: inštitúcie (slug, názov, GPS súradnice, `web` = hlavná stránka, popis podľa jazyka). Na mape aj v detaile sú z nich odkazy „Otvoriť na mape“ (Google Mapy) a „Webstránka inštitúcie“.
 - `src/layouts/Base.astro`: hlavička, mobilné bočné menu, prepínač jazykov SK/EN/UK, päta.
@@ -50,4 +50,4 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 
 ## Ešte chýba
 Podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, odkaz na registračný formulár, kontakty,
-ochrana osobných údajov, anglický a ukrajinský preklad.
+ochrana osobných údajov, kontrola ukrajinského prekladu rodeným hovorcom.

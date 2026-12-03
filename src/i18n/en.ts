@@ -1,11 +1,50 @@
 import { site } from '../config';
-import { placeholderLanguage } from './placeholder';
-
-export default placeholderLanguage(
-  'When the Slovak site is finished, put the English translation here.',
-  { home: site.name, about: 'About', how: 'How it works', rules: 'Rules', map: 'Map', institutions: 'Institutions',
-    register: 'Register', partners: 'Partners', results: 'Results', faq: 'FAQ', contact: 'Contact', privacy: 'Privacy' },
-  { register: 'Register', formBtn: 'Open registration form', back: 'Back to institutions',
-    mapLink: 'Open in maps', webLink: 'Institution website', menu: 'Menu', langs: 'Language',
-    footer: 'Project of the Institute of Media Studies and Cultural Heritage, University of Žilina.' }
-);
+// Anglický preklad podľa sk.ts – pri zmene slovenského textu uprav aj tento súbor.
+const card = `Explorer Card (${site.card})`;
+const todo = 'Coming once the rules are approved.';
+export default {
+  ui: {
+    nav: ['how', 'rules', 'map', 'institutions', 'faq'],
+    register: 'Sign up', formBtn: 'Open registration form', back: 'Back to institutions',
+    mapLink: 'Open in maps', webLink: 'Institution website',
+    ph: 'Coming soon.', menu: 'Menu', langs: 'Language',
+    notFound: { title: 'Page not found', lead: 'The address is wrong or the page no longer exists.', home: 'Back to home' },
+    footer: 'A project of the Institute of Mediamatics and Cultural Heritage, University of Žilina.'
+  },
+  pages: {
+    home: {
+      title: site.name,
+      lead: 'A city game for first-year students: visit cultural venues in Žilina, complete tasks and collect stickers.',
+      stepsH: 'How it works',
+      steps: [
+        { h: 'Sign up', p: `You get an ${card} to collect your stickers in.` },
+        { h: 'Visit the stations', p: 'Cultural institutions and landmarks in Žilina.' },
+        { h: 'Complete the task', p: 'A question or a puzzle is waiting for you at every station.' },
+        { h: 'Collect stickers', p: 'For every completed task you get a sticker for your card.' }
+      ],
+      prize: { h: 'Main prize', p: `The first person to complete all tasks wins ${site.prize} (amount still to be confirmed). Everyone who finishes gets a certificate.` }
+    },
+    about: { title: 'About', lead: `${site.name} (Unlock Žilina) helps first-year students find their way around Žilina and discover its cultural heritage through a game.`,
+      sections: [
+        { h: 'Why a game', p: 'Getting to know culture and history doesn’t have to be passive. A game turns it into an experience and a chance to meet new people.' },
+        { h: 'Who is behind it', p: 'Students of the Institute of Mediamatics and Cultural Heritage at the University of Žilina, together with the city’s cultural institutions.' }] },
+    how: { title: 'How it works', lead: 'Card, stations, tasks and stickers.',
+      sections: [
+        { h: 'The card', p: `Every participant gets an ${card} with spaces for stickers and a QR code linking to this website.` },
+        { h: 'Stations and tasks', p: 'At each station you complete a task and get a sticker with that institution’s motif.' },
+        { h: 'The winner', p: 'The winner is whoever completes all tasks in the shortest time and hands in the completed card.' }] },
+    rules: { title: 'Rules', lead: 'The full rules will be published before the game starts.',
+      sections: ['Date and time', 'Registration and eligibility', 'Order of stations', 'Checking answers and timing', 'Results and tied times', 'Lost card', 'Technical problems', 'Disqualification'].map(h => ({ h, p: todo })) },
+    map: { title: 'Map', lead: 'All stations in one place.', sections: [] },
+    institutions: { title: 'Institutions', lead: 'The cultural institutions taking part in the game.', sections: [] },
+    register: { title: 'Registration', lead: 'The registration form is being prepared.', sections: [{ h: 'Personal data', p: 'Information on how we process it will be added once agreed with the university.' }] },
+    partners: { title: 'Partners', lead: 'Thank you to the institutions supporting the game.', sections: [] },
+    results: { title: 'Results', lead: 'Winners will be announced after the game ends.', sections: [] },
+    faq: { title: 'FAQ', lead: '', sections: [
+      { h: 'Who can take part?', p: 'The game is mainly for first-year students of the Institute of Mediamatics and Cultural Heritage. Details will follow.' },
+      { h: 'Do I have to pay admission?', p: 'We are trying to arrange free or reduced admission. Details will follow.' },
+      { h: 'What if I lose my card?', p: todo }] },
+    contact: { title: 'Contact', lead: `Write to us: ${site.email}`, sections: [] },
+    privacy: { title: 'Privacy', lead: 'Information on how we process personal data will be added.', sections: [] }
+  }
+};

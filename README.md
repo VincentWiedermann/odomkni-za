@@ -15,8 +15,8 @@ Adresy stránok vždy končia lomkou, napr. `/mapa/` alebo `/uk/mapa/`. Tak ich 
 | názov, cenu, odkaz na formulár, e-mail, adresy stránok, zoznam jazykov | `src/config.ts` |
 | farby a písmo (brand) | `src/styles/global.css`, blok `:root` na začiatku |
 | slovenské texty stránok | `src/i18n/sk.ts` |
-| anglické texty | `src/i18n/en.ts` (teraz zástupný text) |
-| ukrajinské texty | `src/i18n/uk.ts` (teraz zástupný text) |
+| anglické texty | `src/i18n/en.ts` |
+| ukrajinské texty | `src/i18n/uk.ts` |
 | inštitúcie a súradnice na mape | `src/data/institutions.ts` |
 | hlavička, päta, menu, prepínač jazykov | `src/layouts/Base.astro` |
 | štruktúra a vzhľad stránok | `src/pages/[...slug].astro` |
@@ -28,8 +28,8 @@ Odkaz na registráciu: nastav `registerUrl` v `config.ts`.
 ## Jazyky
 Slovenčina je hlavná (adresy bez predpony), angličtina je na `/en/`, ukrajinčina na `/uk/`.
 
-- **Preklad:** v `en.ts` / `uk.ts` je zatiaľ len pomocník `placeholderLanguage`, ktorý na každú stránku dá nadpis
-  a zástupný text. Keď budeš prekladať, skopíruj obsah `sk.ts` (bloky `ui` a `pages`) a prelož ho.
+- **Preklad:** `en.ts` a `uk.ts` majú rovnakú štruktúru ako `sk.ts` (bloky `ui` a `pages`). Keď zmeníš slovenský text,
+  uprav aj anglický a ukrajinský. Ukrajinský preklad je strojový, pred zverejnením ho daj skontrolovať.
   Popis inštitúcie v inom jazyku pridáš v `institutions.ts`, napr. `desc: { sk: '...', en: '...', uk: '...' }`.
 - **Hotový preklad:** v `config.ts` zmeň pri jazyku `ready: false` na `ready: true`. Kým je `false`,
   vyhľadávače túto jazykovú verziu neindexujú.
@@ -74,5 +74,5 @@ Priebeh vidíš na GitHube v záložke **Actions**.
 - Fonty (Montserrat, Lora) sú v balíčkoch `@fontsource-variable/*`, nesťahujú sa z Google. Obsahujú aj cyriliku pre ukrajinčinu.
 
 ## Treba doplniť
-Súradnice a popisy inštitúcií, pravidlá, termín, odkaz na formulár, kontakty, ochranu údajov,
-anglický a ukrajinský preklad (vrátane kontroly krátkych ukrajinských popisov v `uk.ts`).
+Podrobnejší popis Domu umenia Fatra, pravidlá, termín, odkaz na formulár, kontakty, ochranu údajov,
+kontrolu ukrajinského prekladu (`uk.ts` a popisy v `institutions.ts`) rodeným hovorcom.
