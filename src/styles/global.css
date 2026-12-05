@@ -56,6 +56,18 @@ summary { cursor: pointer; font: 700 1rem var(--font-head); color: var(--green);
 .popup a { display: block; margin: .35rem 0; font-size: .9rem; } .popup a:first-child { font: 700 1rem var(--font-head); }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .pin { background: none; border: 0; } .pin img { width: 44px; height: 44px; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+/* Logá partnerov: pás nad pätičkou a mriežka na stránke Partneri */
+.partnerbar { margin-top: 3rem; padding-block: 1.5rem; background: var(--paper); border-top: 1px solid var(--line); }
+.partnerbar + footer { margin-top: 0; }
+.partnerbar-h { margin: 0 0 1rem; font: 600 .8rem var(--font-head); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.partnerbar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; }
+.partnerbar a { display: block; transition: opacity .15s; } .partnerbar a:hover { opacity: .7; }
+.partnerbar img { display: block; max-width: 100%; height: auto; } /* rozmery dáva logoSize() */
+.logos { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.partner { display: flex; flex-direction: column; gap: .5rem; background: var(--paper); padding: 1.25rem; border-radius: 1rem; border: 1px solid var(--line); }
+.partner .logo-box { height: 6rem; display: flex; align-items: center; justify-content: center; margin-bottom: .5rem; }
+.partner .logo-box img { max-width: 100%; height: auto; }
+.partner h2 { margin: 0; font-size: 1.15rem; } .partner p { margin: 0; font-size: .95rem; }
 footer { margin-top: 3rem; padding-block: 2rem; background: var(--green); color: var(--bg); font-size: .95rem; }
 footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 footer nav a { margin-right: 0; }

@@ -5,6 +5,7 @@ export default {
     nav: ['how', 'rules', 'map', 'institutions', 'faq'],
     register: 'Zaregistruj sa', formBtn: 'Otvoriť registračný formulár', back: 'Späť na inštitúcie',
     mapLink: 'Otvoriť na mape', webLink: 'Webstránka inštitúcie',
+    partnersH: 'V spolupráci s',
     ph: 'Doplníme.', menu: 'Menu', langs: 'Jazyk',
     notFound: { title: 'Stránka sa nenašla', lead: 'Adresa je nesprávna alebo stránka už neexistuje.', home: 'Späť na úvod' },
     footer: 'Projekt Ústavu mediamatiky a kultúrneho dedičstva, Žilinská univerzita v Žiline.'

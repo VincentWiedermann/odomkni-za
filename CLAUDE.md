@@ -34,7 +34,9 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - `src/pages/404.astro`: stránka „nenašlo sa“.
 - `src/styles/global.css`: brand v bloku `:root`.
 - `public/logo.png`, `public/favicon.png`, `public/stickers/<slug>.webp` (480×480, okrúhle, priehľadné pozadie).
-- `public/partners/<slug>.svg|webp`: logá partnerov (názov = slug inštitúcie). SVG ponechané, rastre ako priehľadné WebP s výškou max. 240 px.
+- `public/partners/<slug>.svg|webp`: logá partnerov (súbor uvedený v `logo` v `institutions.ts`). SVG ponechané, rastre ako priehľadné WebP s výškou max. 240 px.
+  Zobrazujú sa v páse „V spolupráci s“ nad pätičkou (`Base.astro`, okrem stránky Partneri) a v mriežke na stránke Partneri.
+  Veľkosť počíta `src/data/logoSize.ts` podľa rovnakej plochy, nie výšky (široké aj štvorcové logá pôsobia rovnako veľké).
 - `design/logos-original/`: pôvodné logá zo stránok inštitúcií (nenasadzujú sa), prevod robí `design/convert-logos.cjs`.
 
 ## Konvencie

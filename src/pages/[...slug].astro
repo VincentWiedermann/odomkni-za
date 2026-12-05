@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { institutions } from '../data/institutions';
+import { logoSize } from '../data/logoSize';
 import { site, slugs, languages } from '../config';
 import { dict, href, route, asset } from '../i18n';
 
@@ -53,7 +54,15 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
         ? sections.map(s => <details><summary>{s.h}</summary><p>{s.p}</p></details>)
         : sections.map(s => <><h2>{s.h}</h2><p>{s.p}</p></>)}
       {key === 'map' && <div id="map" data-points={JSON.stringify(pts)} data-map-link={t.ui.mapLink} data-web-link={t.ui.webLink}></div>}
-      {(key === 'institutions' || key === 'partners') && (
+      {key === 'partners' && (
+        <ul class="logos">{institutions.map(x => (
+          <li class="partner">
+            <div class="logo-box"><img src={asset(`partners/${x.logo}`)} alt="" loading="lazy" {...logoSize(x.logo, 12000, 96)} /></div>
+            <h2><a href={instUrl(x.slug)}>{x.name}</a></h2>
+            <p><a href={x.web} target="_blank" rel="noopener">{t.ui.webLink}</a></p>
+          </li>))}
+        </ul>)}
+      {key === 'institutions' && (
         <ul class="grid">{institutions.map(x => (
           <li class="inst"><img class="sticker" src={asset(`stickers/${x.slug}.webp`)} alt="" width="480" height="480" loading="lazy" />
             <div><h2><a href={instUrl(x.slug)}>{x.name}</a></h2><p>{desc(x)}</p></div></li>))}

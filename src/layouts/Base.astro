@@ -4,6 +4,8 @@ import '@fontsource-variable/lora';
 import '../styles/global.css';
 import { site, slugs, languages } from '../config';
 import { dict, href, asset } from '../i18n';
+import { institutions } from '../data/institutions';
+import { logoSize } from '../data/logoSize';
 
 // lang = kód jazyka, title = nadpis v záložke, description = popis pre vyhľadávače,
 // rest = adresa stránky bez jazykovej predpony (pre prepínač jazykov)
@@ -39,6 +41,13 @@ const ready = languages.find(l => l.code === lang)?.ready ?? false;
     </nav>
   </div></header>
   <main><slot /></main>
+  {/* Pás s logami partnerov nad pätičkou (na stránke Partneri sa neopakuje) */}
+  {rest !== slugs.partners && (
+    <aside class="partnerbar" aria-label={t.ui.partnersH}><div class="wrap">
+      <p class="partnerbar-h">{t.ui.partnersH}</p>
+      <ul>{institutions.map(x => <li><a href={x.web} target="_blank" rel="noopener">
+        <img src={asset(`partners/${x.logo}`)} alt={x.name} loading="lazy" {...logoSize(x.logo, 4200, 64)} /></a></li>)}</ul>
+    </div></aside>)}
   <footer><div class="wrap">
     <nav aria-label={site.name}>{all.map((n: any) => <a href={n.href}>{n.label}</a>)}</nav>
     <p>{t.ui.footer}</p>

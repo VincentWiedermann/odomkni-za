@@ -7,6 +7,7 @@ export default {
     nav: ['how', 'rules', 'map', 'institutions', 'faq'],
     register: 'Sign up', formBtn: 'Open registration form', back: 'Back to institutions',
     mapLink: 'Open in maps', webLink: 'Institution website',
+    partnersH: 'In cooperation with',
     ph: 'Coming soon.', menu: 'Menu', langs: 'Language',
     notFound: { title: 'Page not found', lead: 'The address is wrong or the page no longer exists.', home: 'Back to home' },
     footer: 'A project of the Institute of Mediamatics and Cultural Heritage, University of Žilina.'
