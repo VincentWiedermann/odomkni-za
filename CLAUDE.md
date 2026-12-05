@@ -2,7 +2,7 @@
 
 ## O projekte
 Školský tímový projekt (Ústav mediamatiky a kultúrneho dedičstva, Žilinská univerzita).
-Mestská hra pre prvákov: účastník dostane „Kartu objaviteľa“, navštívi kultúrne inštitúcie v Žiline,
+Mestská hra pre prvákov: účastník dostane „súťažnícky pas“, navštívi kultúrne inštitúcie v Žiline,
 na každej splní úlohu a získa nálepku. Kto splní všetky ako prvý, vyhráva (cena 200 €, zatiaľ nepotvrdená).
 Pracovný názov bol „SpotPass“, finálny názov je „Odomkni Žilinu“.
 
