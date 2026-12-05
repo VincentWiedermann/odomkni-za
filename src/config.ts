@@ -3,7 +3,11 @@ export const site = {
   name: 'Odomkni Žilinu',       // názov projektu
   card: 'Karta objaviteľa',     // názov fyzickej karty
   prize: '200 €',               // hlavná cena (ešte nepotvrdená)
-  registerUrl: '#',             // sem príde odkaz na formulár (Google/MS Forms)
+  // kto vydáva súťažnícke pasy (zobrazí sa na stránke Zapojenie; titul „prof.“ je v textoch jazyka)
+  passContacts: [
+    { name: 'Dudáš', email: 'milos.dudas@umkd.uniza.sk' },
+    { name: 'Pitoňáková', email: 'slavka.pitonakova@umkd.uniza.sk' }
+  ],
   email: 'kontakt@example.com'  // kontakt (zástupný)
 };
 

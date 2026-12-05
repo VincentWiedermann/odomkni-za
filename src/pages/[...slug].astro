@@ -67,7 +67,9 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
           <li class="inst"><img class="sticker" src={asset(`stickers/${x.slug}.webp`)} alt="" width="480" height="480" loading="lazy" />
             <div><h2><a href={instUrl(x.slug)}>{x.name}</a></h2><p>{desc(x)}</p></div></li>))}
         </ul>)}
-      {key === 'register' && <p><a class="btn" href={site.registerUrl}>{t.ui.formBtn}</a></p>}
+      {key === 'register' && <>
+        <ul class="contacts">{site.passContacts.map(c => <li>{t.ui.prof} {c.name}: <a href={`mailto:${c.email}`}>{c.email}</a></li>)}</ul>
+        <p>{p.note}</p></>}
       {key === 'detail' && <>
         <img class="sticker big" src={asset(`stickers/${i.slug}.webp`)} alt="" width="480" height="480" />
         <p class="links"><a href={mapsUrl(i)} target="_blank" rel="noopener">{t.ui.mapLink}</a>

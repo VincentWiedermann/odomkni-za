@@ -5,7 +5,7 @@ const todo = 'Coming once the rules are approved.';
 export default {
   ui: {
     nav: ['how', 'rules', 'map', 'institutions', 'faq'],
-    register: 'Sign up', formBtn: 'Open registration form', back: 'Back to institutions',
+    register: 'Join in', prof: 'Prof.', back: 'Back to institutions',
     mapLink: 'Open in maps', webLink: 'Institution website',
     partnersH: 'In cooperation with',
     ph: 'Coming soon.', menu: 'Menu', langs: 'Language',
@@ -18,7 +18,7 @@ export default {
       lead: 'A city game for first-year students: visit cultural venues in Žilina, complete tasks and collect stickers.',
       stepsH: 'How it works',
       steps: [
-        { h: 'Sign up', p: `You get an ${card} to collect your stickers in.` },
+        { h: 'Join in', p: `Pick up your ${card} to collect your stickers in.` },
         { h: 'Visit the stations', p: 'Cultural institutions and landmarks in Žilina.' },
         { h: 'Complete the task', p: 'A question or a puzzle is waiting for you at every station.' },
         { h: 'Collect stickers', p: 'For every completed task you get a sticker for your card.' }
@@ -38,7 +38,8 @@ export default {
       sections: ['Date and time', 'Registration and eligibility', 'Order of stations', 'Checking answers and timing', 'Results and tied times', 'Lost card', 'Technical problems', 'Disqualification'].map(h => ({ h, p: todo })) },
     map: { title: 'Map', lead: 'All stations in one place.', sections: [] },
     institutions: { title: 'Institutions', lead: 'The cultural institutions taking part in the game.', sections: [] },
-    register: { title: 'Registration', lead: 'The registration form is being prepared.', sections: [{ h: 'Personal data', p: 'Information on how we process it will be added once agreed with the university.' }] },
+    register: { title: 'How to join', lead: 'To take part, you’ll need a player passport. Pick it up in person from one of these teachers:',
+      note: 'Send them an email to arrange when to pick up your passport.', sections: [] },
     partners: { title: 'Partners', lead: 'Thank you to the institutions supporting the game.', sections: [] },
     results: { title: 'Results', lead: 'Winners will be announced after the game ends.', sections: [] },
     faq: { title: 'FAQ', lead: '', sections: [

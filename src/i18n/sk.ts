@@ -3,7 +3,7 @@ const todo = 'Doplníme po schválení pravidiel.';
 export default {
   ui: {
     nav: ['how', 'rules', 'map', 'institutions', 'faq'],
-    register: 'Zaregistruj sa', formBtn: 'Otvoriť registračný formulár', back: 'Späť na inštitúcie',
+    register: 'Zapojiť sa', prof: 'prof.', back: 'Späť na inštitúcie',
     mapLink: 'Otvoriť na mape', webLink: 'Webstránka inštitúcie',
     partnersH: 'V spolupráci s',
     ph: 'Doplníme.', menu: 'Menu', langs: 'Jazyk',
@@ -16,7 +16,7 @@ export default {
       lead: 'Mestská hra pre prvákov: navštív kultúrne miesta v Žiline, splň úlohy a zbieraj nálepky.',
       stepsH: 'Ako to funguje',
       steps: [
-        { h: 'Zaregistruj sa', p: `Dostaneš kartu (${site.card}), do ktorej budeš zbierať nálepky.` },
+        { h: 'Zapoj sa', p: `Vyzdvihni si kartu (${site.card}), do ktorej budeš zbierať nálepky.` },
         { h: 'Navštív stanovištia', p: 'Kultúrne inštitúcie a pamiatky v Žiline.' },
         { h: 'Splň úlohu', p: 'Na každom stanovišti čaká otázka alebo hádanka.' },
         { h: 'Zbieraj nálepky', p: 'Za každú splnenú úlohu dostaneš nálepku do karty.' }
@@ -36,7 +36,8 @@ export default {
       sections: ['Termín a čas', 'Registrácia a podmienky účasti', 'Poradie stanovíšť', 'Kontrola odpovedí a meranie času', 'Vyhodnotenie a rovnaký čas', 'Strata karty', 'Technické problémy', 'Diskvalifikácia'].map(h => ({ h, p: todo })) },
     map: { title: 'Mapa', lead: 'Všetky stanovištia na jednom mieste.', sections: [] },
     institutions: { title: 'Inštitúcie', lead: 'Kultúrne inštitúcie, ktoré sa do hry zapojili.', sections: [] },
-    register: { title: 'Registrácia', lead: 'Registračný formulár pripravujeme.', sections: [{ h: 'Osobné údaje', p: 'Informácie o ich spracovaní doplníme po dohode s univerzitou.' }] },
+    register: { title: 'Ako sa zapojiť', lead: 'Pre zapojenie do aktivity budeš potrebovať súťažnícky pas. Vyzdvihni si ho osobne u jedného z vyučujúcich:',
+      note: 'Napíš im e-mail a dohodnite sa, kedy si pas vyzdvihneš.', sections: [] },
     partners: { title: 'Partneri', lead: 'Ďakujeme inštitúciám, ktoré hru podporujú.', sections: [] },
     results: { title: 'Výsledky', lead: 'Víťazov zverejníme po skončení hry.', sections: [] },
     faq: { title: 'Časté otázky', lead: '', sections: [

@@ -55,6 +55,7 @@ summary { cursor: pointer; font: 700 1rem var(--font-head); color: var(--green);
 #map { isolation: isolate; height: 60vh; min-height: 22rem; border-radius: 1.25rem; margin-top: 1rem; border: 2px solid var(--green); }
 .popup a { display: block; margin: .35rem 0; font-size: .9rem; } .popup a:first-child { font: 700 1rem var(--font-head); }
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.contacts { padding-left: 1.25rem; } .contacts li { margin: .35rem 0; overflow-wrap: anywhere; }
 .pin { background: none; border: 0; } .pin img { width: 44px; height: 44px; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
 /* Logá partnerov: pás nad pätičkou a mriežka na stránke Partneri */
 .partnerbar { margin-top: 3rem; padding-block: 1.5rem; background: var(--paper); border-top: 1px solid var(--line); }

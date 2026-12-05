@@ -23,7 +23,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - `npm audit fix --force` nespúšťaj bez súhlasu používateľa.
 
 ## Štruktúra
-- `src/config.ts`: názov, cena, odkaz na formulár, e-mail, zoznam jazykov (`ready`), adresy stránok (`slugs`).
+- `src/config.ts`: názov, cena, kontakty na vyučujúcich, ktorí vydávajú súťažnícke pasy (`passContacts`), e-mail, zoznam jazykov (`ready`), adresy stránok (`slugs`).
 - `src/i18n/sk.ts`: slovenské texty, referenčný jazyk.
 - `src/i18n/en.ts`, `uk.ts`: preklady `sk.ts` (rovnaká štruktúra). Pri zmene slovenského textu uprav aj ich. UK preklad je strojový, pred `ready: true` ho musí skontrolovať rodený hovorca.
 - `src/i18n/placeholder.ts`: pomocník `placeholderLanguage` pre budúci nový jazyk bez prekladu (EN a UK ho už nepoužívajú).
@@ -53,5 +53,5 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - Test ako na GitHub Pages: `npm run build -- --base /odomkni-za`.
 
 ## Ešte chýba
-Podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, odkaz na registračný formulár, kontakty,
+Podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, kontakty,
 ochrana osobných údajov, kontrola ukrajinského prekladu rodeným hovorcom.
