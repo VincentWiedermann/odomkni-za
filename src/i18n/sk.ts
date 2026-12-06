@@ -32,8 +32,75 @@ export default {
         { h: 'Súťažnícky pas', p: 'Každý účastník dostane súťažnícky pas s miestami na nálepky a QR kódom na tento web.' },
         { h: 'Stanovištia a úlohy', p: 'Na každom stanovišti splníš úlohu a získaš nálepku s motívom danej inštitúcie.' },
         { h: 'Víťaz', p: 'Vyhráva ten, kto v najkratšom čase splní všetky úlohy a odovzdá vyplnený pas.' }] },
-    rules: { title: 'Pravidlá', lead: 'Úplné pravidlá zverejníme pred začiatkom hry.',
-      sections: ['Termín a čas', 'Registrácia a podmienky účasti', 'Poradie stanovíšť', 'Kontrola odpovedí a meranie času', 'Vyhodnotenie a rovnaký čas', 'Strata pasu', 'Technické problémy', 'Diskvalifikácia'].map(h => ({ h, p: todo })) },
+    // Pravidlá: items = číslovaný zoznam, list = odrážky, p/after = odsek pred/za zoznamom.
+    // Text v [hranatých zátvorkách] je nedoplnený údaj a na stránke sa zvýrazní.
+    rules: { title: 'Pravidlá', lead: `Pravidlá súťaže ${site.name}.`,
+      sections: [
+        { h: '1. Organizátor a účel súťaže', items: [
+          'Súťaž Odomkni Žilinu (ďalej „súťaž“) organizujú študenti Ústavu mediamatiky a kultúrneho dedičstva Žilinskej univerzity v Žiline [mená alebo názov tímu] (ďalej „organizátori“).',
+          'Súťaž je mestská hra. Jej cieľom je pomôcť študentom spoznať kultúrne inštitúcie a kultúrne dedičstvo Žiliny.',
+          'Súťaž prebieha v spolupráci s týmito inštitúciami (ďalej „stanovištia“): Nová synagóga, Považská galéria, Rosenfeldov palác, Mestské divadlo a Dom umenia Fatra.',
+          'Vyzdvihnutím súťažníckeho pasu účastník potvrdzuje, že sa s pravidlami oboznámil a súhlasí s nimi.'] },
+        { h: '2. Termín a miesto konania', items: [
+          'Súťaž sa koná od [dátum a čas začiatku] do [dátum a čas konca].',
+          'Stanovištia sú v Žiline. Ich adresy, otváracie hodiny a mapa sú zverejnené na webe projektu.',
+          'Úlohu na stanovišti je možné splniť len počas otváracích hodín danej inštitúcie [alebo v čase, keď je na stanovišti člen organizačného tímu].',
+          'Zo závažných dôvodov môžu organizátori termín posunúť alebo predĺžiť. Zmenu oznámia na webe a sociálnych sieťach projektu.'] },
+        { h: '3. Kto sa môže zapojiť', items: [
+          'Súťaž je určená študentom 1. ročníka Ústavu mediamatiky a kultúrneho dedičstva Žilinskej univerzity v Žiline [prípadne aj ďalším študentom ŽU].',
+          'Účasť je bezplatná.',
+          'Súťaží sa jednotlivo. Stanovištia je možné navštevovať aj v skupine, každý účastník však musí mať vlastný pas a úlohu splniť sám.'] },
+        { h: '4. Súťažnícky pas a jeho vyzdvihnutie', items: [
+          'Do súťaže sa účastník zapojí osobným vyzdvihnutím súťažníckeho pasu (ďalej „pas“).',
+          'Pas je možné vyzdvihnúť v [miesto, napr. miestnosť ÚMKD] v termíne [dátumy a časy].',
+          'Každý pas má jedinečné číslo a je neprenosný. Súťažiť s ním môže len osoba, ktorej bol vydaný.',
+          'Každý účastník môže mať len jeden pas. Pas nie je možné vyzdvihnúť za inú osobu.',
+          'Počet pasov je [počet] kusov. Vydávajú sa v poradí, v akom si ich účastníci prídu vyzdvihnúť, až do vyčerpania.'] },
+        { h: '5. Priebeh hry', items: [
+          'Na každom z 5 stanovíšť čaká na účastníka úloha, napríklad otázka, hádanka alebo hľadanie detailu.',
+          'Poradie stanovíšť si účastník volí sám.',
+          'Riešenie úlohy účastník ukáže [členovi organizačného tímu alebo poverenému zamestnancovi inštitúcie] na stanovišti.',
+          'Za správne riešenie dostane nálepku stanovišťa. Nálepku nalepí do pasu na označené miesto.',
+          'Pri nesprávnej odpovedi môže účastník skúsiť úlohu znova po 10 minútach / najviac 3-krát.',
+          'Pri riešení nie je povolené používať mobilný telefón a internet.',
+          'Ak je úloha v expozícii so vstupným, účastník má po predložení pasu zvýhodnený vstup.',
+          'Účastník dodržiava návštevný poriadok inštitúcie a pokyny jej zamestnancov.'] },
+        { h: '6. Odovzdanie pasu a meranie času', items: [
+          'Hru dokončí účastník, ktorý má v pase nálepky zo všetkých 5 stanovíšť a odovzdá ho organizátorom v [miesto] najneskôr do [dátum a čas konca súťaže].',
+          'Pre všetkých účastníkov platí rovnaký začiatok súťaže. O poradí preto rozhoduje čas odovzdania kompletného pasu.',
+          'Čas odovzdania zapíšu organizátori do pasu aj do zoznamu účastníkov s presnosťou na minútu.',
+          'Účastník, ktorý si pas vyzdvihne neskôr, súťaží s rovnakým časom začiatku ako ostatní.',
+          'Po vyhodnotení dostane účastník pas späť ako spomienku na hru.'] },
+        { h: '7. Výhry a vyhodnotenie', items: [
+          'Hlavnú cenu [200 €, forma: hotovosť / poukaz / prevod na účet] získa účastník, ktorý ako prvý odovzdá kompletný pas.',
+          'Každý účastník, ktorý odovzdá kompletný pas do konca súťaže, dostane certifikát [a malú tematickú odmenu].',
+          'Ak dvaja alebo viacerí účastníci odovzdajú pas v rovnakej minúte, rozhodne doplňujúca otázka. Ak ani tá nerozhodne, rozhodne žreb.',
+          'Výsledky organizátori zverejnia na webe a sociálnych sieťach projektu do [dátum]. Meno víťaza zverejnia len s jeho súhlasom.',
+          'Víťaza organizátori kontaktujú e-mailom. Ak si cenu neprevezme do [14 dní], cena pripadne ďalšiemu účastníkovi v poradí.',
+          'Cenu nie je možné vymeniť za inú.'] },
+        { h: '8. Strata pasu a nepredvídané situácie', items: [
+          'Pri strate alebo zničení pasu môže účastník požiadať o nový pas. Nálepky z pôvodného pasu sa nenahrádzajú a musí ich získať znova.',
+          'Ak je stanovište nečakane zatvorené, organizátori oznámia náhradné riešenie na webe a sociálnych sieťach projektu tak, aby nebol znevýhodnený žiadny účastník.',
+          'O situáciách, ktoré tieto pravidlá neupravujú, rozhodujú organizátori. Ich rozhodnutie je konečné.'] },
+        { h: '9. Vylúčenie zo súťaže', p: 'Organizátori vylúčia účastníka, ktorý:', list: [
+          'získa nálepku bez splnenia úlohy alebo nálepku napodobní,',
+          'súťaží s pasom inej osoby alebo má viac ako jeden pas,',
+          'počas súťaže zverejní riešenia úloh, napríklad na sociálnych sieťach,',
+          'poruší návštevný poriadok inštitúcie alebo sa nevhodne správa k jej zamestnancom či organizátorom.'],
+          after: 'Vylúčený účastník nemá nárok na cenu ani certifikát.' },
+        { h: '10. Ochrana osobných údajov', items: [
+          'Prevádzkovateľom osobných údajov je Ústav mediamatiky a kultúrneho dedičstva Žilinskej univerzity v Žiline.',
+          'Organizátori spracúvajú len tieto údaje: meno, priezvisko, univerzitný e-mail, číslo pasu a čas jeho odovzdania.',
+          'Údaje slúžia len na evidenciu účastníkov, vyhodnotenie súťaže, odovzdanie cien a kontaktovanie víťazov.',
+          'Údaje sa uchovávajú najdlhšie [3 mesiace] po skončení súťaže, potom sa zlikvidujú.',
+          'Meno víťaza a fotografie z odovzdávania cien sa zverejnia len so súhlasom dotknutej osoby.',
+          'Účastník má právo na prístup k svojim údajom, ich opravu a vymazanie. Kontakt: [e-mail].'] },
+        { h: '11. Záverečné ustanovenia', items: [
+          'Organizátori môžu pravidlá zmeniť alebo súťaž zrušiť. Zmenu oznámia na webe a sociálnych sieťach projektu.',
+          'Na účasť v súťaži ani na cenu nie je právny nárok.',
+          'Otázky k súťaži: [e-mail organizátorov].',
+          'Pravidlá platia od [dátum].'] }
+      ] },
     map: { title: 'Mapa', lead: 'Všetky stanovištia na jednom mieste.', sections: [] },
     institutions: { title: 'Inštitúcie', lead: 'Kultúrne inštitúcie, ktoré sa do hry zapojili.', sections: [] },
     register: { title: 'Ako sa zapojiť', lead: 'Pre zapojenie do aktivity budeš potrebovať súťažnícky pas. Vyzdvihni si ho osobne u jedného z vyučujúcich:',

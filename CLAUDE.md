@@ -53,5 +53,5 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - Test ako na GitHub Pages: `npm run build -- --base /odomkni-za`.
 
 ## Ešte chýba
-Podrobnejší popis Domu umenia Fatra (o budove), pravidlá, termín, kontakty,
+Podrobnejší popis Domu umenia Fatra (o budove), údaje v [hranatých zátvorkách] v pravidlách (zvýraznené na stránke), kontakty,
 ochrana osobných údajov, kontrola ukrajinského prekladu rodeným hovorcom.

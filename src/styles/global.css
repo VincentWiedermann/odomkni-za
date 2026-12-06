@@ -47,6 +47,8 @@ nav a.btn { color: var(--bg); }
 .prize { background: var(--green); color: var(--bg); border-radius: 1.5rem; padding: 1.75rem; margin: 2rem auto; width: calc(100% - 2.5rem); max-width: calc(var(--wrapw) - 2.5rem); }
 .prize h2 { margin-top: 0; color: var(--coral); }
 .page { padding-block: 2.5rem; }
+.points { max-width: 62ch; padding-left: 1.5rem; } .points li { margin: .45rem 0; padding-left: .25rem; }
+mark.todo { background: #ffe0e2; color: inherit; padding: 0 .2em; border-radius: .25em; }
 .grid { list-style: none; padding: 0; display: grid; gap: 1rem; }
 .inst { display: flex; gap: 1rem; align-items: center; background: var(--paper); padding: 1rem; border-radius: 1rem; border: 1px solid var(--line); }
 .inst h2 { margin: 0 0 .25rem; font-size: 1.25rem; } .inst p { margin: 0; }

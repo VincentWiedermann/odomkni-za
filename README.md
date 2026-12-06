@@ -74,5 +74,5 @@ Priebeh vidíš na GitHube v záložke **Actions**.
 - Fonty (Montserrat, Lora) sú v balíčkoch `@fontsource-variable/*`, nesťahujú sa z Google. Obsahujú aj cyriliku pre ukrajinčinu.
 
 ## Treba doplniť
-Podrobnejší popis Domu umenia Fatra, pravidlá, termín, kontakty, ochranu údajov,
+Podrobnejší popis Domu umenia Fatra, údaje v [hranatých zátvorkách] v pravidlách, kontakty, ochranu údajov,
 kontrolu ukrajinského prekladu (`uk.ts` a popisy v `institutions.ts`) rodeným hovorcom.
