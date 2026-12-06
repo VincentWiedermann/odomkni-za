@@ -1,5 +1,4 @@
 import { site } from '../config';
-const todo = 'Doplníme po schválení pravidiel.';
 export default {
   ui: {
     nav: ['how', 'rules', 'map', 'institutions', 'faq'],
@@ -108,9 +107,9 @@ export default {
     partners: { title: 'Partneri', lead: 'Ďakujeme inštitúciám, ktoré hru podporujú.', sections: [] },
     results: { title: 'Výsledky', lead: 'Víťazov zverejníme po skončení hry.', sections: [] },
     faq: { title: 'Časté otázky', lead: '', sections: [
-      { h: 'Kto sa môže zapojiť?', p: 'Hra je určená predovšetkým prvákom ÚMKD. Podmienky upresníme.' },
-      { h: 'Musím platiť vstupné?', p: 'Snažíme sa dohodnúť bezplatný alebo zvýhodnený vstup. Upresníme.' },
-      { h: 'Čo ak stratím pas?', p: todo }] },
+      { h: 'Kto sa môže zapojiť?', p: 'Hra je určená prvákom ÚMKD.' },
+      { h: 'Musím platiť vstupné?', p: 'Závisí od inštitúcie. Ak je pre splnenie úlohy potrebné platiť vstupné, dostaneš ako účastník súťaže zľavu.' },
+      { h: 'Čo ak stratím pas?', p: 'Máš možnosť požiadať o nový pas osobne. Viac info na stránke {Pravidlá|rules}.' }] },
     contact: { title: 'Kontakt', lead: `Napíš nám: ${site.email}`, sections: [] },
     privacy: { title: 'Ochrana údajov', lead: 'Informácie o spracovaní osobných údajov doplníme.', sections: [] }
   }

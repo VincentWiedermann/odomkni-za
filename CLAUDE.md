@@ -43,6 +43,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - Adresy vždy končia lomkou (`trailingSlash: 'always'`), interné odkazy tvor cez `href()`, obrázky z `public/` cez `asset()`.
   Nikdy nepíš cestu začínajúcu `/` natvrdo: na GitHub Pages beží web v podpriečinku `/odomkni-za/` (build dostane `--base`).
 - Slovenčina je bez predpony, ostatné jazyky sú `/en/`, `/uk/`. Nepreložené jazyky majú `noindex`.
+- V textoch sekcií (pravidlá, FAQ …): `[text]` = nedoplnený údaj (na stránke zvýraznený), `{text|kľúč}` = odkaz na stránku webu, napr. `{Pravidlá|rules}`.
 - Brand: koralová `#FF4D5A`, tmavozelená `#1F3D2E`, pozadie `#F6F2EC`, šalviová `#A7B89A`, text `#2E2E2E`.
   Tlačidlá sú tmavozelené s koralovým tieňom (biely text na koralovej má slabý kontrast).
 - Web musí fungovať na mobile (ľudia prídu cez QR kód). Kontroluj šírku 375 px, aby nič nepretŕčalo.

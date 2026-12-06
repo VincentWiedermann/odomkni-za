@@ -1,7 +1,6 @@
 import { site } from '../config';
 // Anglický preklad podľa sk.ts – pri zmene slovenského textu uprav aj tento súbor.
 const card = `player passport (${site.card})`;
-const todo = 'Coming once the rules are approved.';
 export default {
   ui: {
     nav: ['how', 'rules', 'map', 'institutions', 'faq'],
@@ -108,9 +107,9 @@ export default {
     partners: { title: 'Partners', lead: 'Thank you to the institutions supporting the game.', sections: [] },
     results: { title: 'Results', lead: 'Winners will be announced after the game ends.', sections: [] },
     faq: { title: 'FAQ', lead: '', sections: [
-      { h: 'Who can take part?', p: 'The game is mainly for first-year students of the Institute of Mediamatics and Cultural Heritage, University of Žilina. Details will follow.' },
-      { h: 'Do I have to pay admission?', p: 'We are trying to arrange free or reduced admission. Details will follow.' },
-      { h: 'What if I lose my passport?', p: todo }] },
+      { h: 'Who can take part?', p: 'The game is for first-year students of the Institute of Mediamatics and Cultural Heritage, University of Žilina.' },
+      { h: 'Do I have to pay admission?', p: 'It depends on the institution. If you need to pay admission to complete a task, you get a discount as a participant.' },
+      { h: 'What if I lose my passport?', p: 'You can ask for a new passport in person. More information on the {Rules|rules} page.' }] },
     contact: { title: 'Contact', lead: `Write to us: ${site.email}`, sections: [] },
     privacy: { title: 'Privacy', lead: 'Information on how we process personal data will be added.', sections: [] }
   }

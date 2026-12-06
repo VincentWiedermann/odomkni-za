@@ -25,9 +25,13 @@ const desc = (x: any) => x.desc?.[lang] ?? t.ui.ph;
 const i: any = inst && institutions.find(x => x.slug === inst);
 const p: any = key === 'detail' ? { title: i.name, lead: desc(i), sections: [] } : t.pages[key];
 const sections: any[] = p.sections ?? [];
-// Text v [hranatých zátvorkách] je ešte nedoplnený údaj – zvýrazní sa, aby bol na stránke vidieť
+// Úprava textov z i18n súborov:
+// [text] = ešte nedoplnený údaj, zvýrazní sa, aby bol na stránke vidieť
+// {text|kľúč} = odkaz na inú stránku webu, napr. {pravidlá|rules} -> odkaz na stránku Pravidlá v danom jazyku
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const mark = (s: string) => esc(s).replace(/\[([^\]]+)\]/g, '<mark class="todo">[$1]</mark>');
+const mark = (s: string) => esc(s)
+  .replace(/\[([^\]]+)\]/g, '<mark class="todo">[$1]</mark>')
+  .replace(/\{([^|}]+)\|(\w+)\}/g, (_, text, k) => `<a href="${url(slugs[k as keyof typeof slugs])}">${text}</a>`);
 // Odkaz do Google Máp na presné súradnice inštitúcie
 const mapsUrl = (x: any) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`;
 const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: asset(`stickers/${x.slug}.webp`), url: instUrl(x.slug),
@@ -54,7 +58,7 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
       <h1>{p.title}</h1>
       {p.lead && <p class="lead">{p.lead}</p>}
       {key === 'faq'
-        ? sections.map(s => <details><summary>{s.h}</summary><p>{s.p}</p></details>)
+        ? sections.map(s => <details><summary>{s.h}</summary><p set:html={mark(s.p)} /></details>)
         : sections.map(s => <><h2>{s.h}</h2>
             {s.p && <p set:html={mark(s.p)} />}
             {s.items && <ol class="points">{s.items.map((x: string) => <li set:html={mark(x)} />)}</ol>}
