@@ -108,7 +108,12 @@ export default {
     results: { title: 'Výsledky', lead: 'Víťazov zverejníme po skončení hry.', sections: [] },
     faq: { title: 'Časté otázky', lead: '', sections: [
       { h: 'Kto sa môže zapojiť?', p: 'Hra je určená prvákom ÚMKD.' },
+      { h: 'Kedy sa hra koná?', p: 'Od [dátum a čas začiatku] do [dátum a čas konca]. Podrobnosti nájdeš na stránke {Pravidlá|rules}.' },
+      { h: 'Kde si vyzdvihnem súťažnícky pas?', p: 'Osobne u prof. Dudáša alebo prof. Pitoňákovej. Kontakty nájdeš na stránke {Ako sa zapojiť|register}.' },
       { h: 'Musím platiť vstupné?', p: 'Závisí od inštitúcie. Ak je pre splnenie úlohy potrebné platiť vstupné, dostaneš ako účastník súťaže zľavu.' },
+      { h: 'Môžem hrať s kamarátmi?', p: 'Áno, stanovištia môžete navštevovať spolu. Každý však potrebuje vlastný pas a úlohy rieši sám.' },
+      { h: 'Musím ísť na stanovištia v určenom poradí?', p: 'Nie, poradie si zvolíš sám. Všetky stanovištia nájdeš na {mape|map}.' },
+      { h: 'Môžem pri úlohách používať mobil?', p: 'Nie. Pri riešení úloh nie je povolené používať mobilný telefón ani internet.' },
       { h: 'Čo ak stratím pas?', p: 'Máš možnosť požiadať o nový pas osobne. Viac info na stránke {Pravidlá|rules}.' }] },
     contact: { title: 'Kontakt', lead: `Napíš nám: ${site.email}`, sections: [] },
     privacy: { title: 'Ochrana údajov', lead: 'Informácie o spracovaní osobných údajov doplníme.', sections: [] }

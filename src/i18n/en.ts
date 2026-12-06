@@ -108,7 +108,12 @@ export default {
     results: { title: 'Results', lead: 'Winners will be announced after the game ends.', sections: [] },
     faq: { title: 'FAQ', lead: '', sections: [
       { h: 'Who can take part?', p: 'The game is for first-year students of the Institute of Mediamatics and Cultural Heritage, University of Žilina.' },
+      { h: 'When does the game take place?', p: 'From [start date and time] to [end date and time]. You’ll find the details on the {Rules|rules} page.' },
+      { h: 'Where do I pick up the player passport?', p: 'In person from Prof. Dudáš or Prof. Pitoňáková. Their contacts are on the {How to join|register} page.' },
       { h: 'Do I have to pay admission?', p: 'It depends on the institution. If you need to pay admission to complete a task, you get a discount as a participant.' },
+      { h: 'Can I play with friends?', p: 'Yes, you can visit the stations together. But everyone needs their own passport and solves the tasks on their own.' },
+      { h: 'Do I have to visit the stations in a set order?', p: 'No, you choose the order yourself. You’ll find all the stations on the {map|map}.' },
+      { h: 'Can I use my phone during the tasks?', p: 'No. Mobile phones and the internet may not be used while solving tasks.' },
       { h: 'What if I lose my passport?', p: 'You can ask for a new passport in person. More information on the {Rules|rules} page.' }] },
     contact: { title: 'Contact', lead: `Write to us: ${site.email}`, sections: [] },
     privacy: { title: 'Privacy', lead: 'Information on how we process personal data will be added.', sections: [] }
