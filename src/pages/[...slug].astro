@@ -51,7 +51,8 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
       </div>
     </section>
     {p.steps && <section class="wrap"><h2>{p.stepsH}</h2>
-      <ol class="steps">{p.steps.map((s: any) => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol></section>}
+      <ol class="steps">{p.steps.map((s: any) => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+      {p.stepsMore && <p class="more"><a href={url(slugs.how)}>{p.stepsMore} →</a></p>}</section>}
     {p.prize && <section class="wrap prize"><h2>{p.prize.h}</h2><p>{p.prize.p}</p></section>}
   </>) : (
     <section class="wrap page">
@@ -64,6 +65,18 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
             {s.items && <ol class="points">{s.items.map((x: string) => <li set:html={mark(x)} />)}</ol>}
             {s.list && <ul class="points">{s.list.map((x: string) => <li set:html={mark(x)} />)}</ul>}
             {s.after && <p set:html={mark(s.after)} />}</>)}
+      {p.journey && <>
+        <ol class="journey">{p.journey.map((s: any) => (
+          <li class={s.prize ? 'win' : undefined}>
+            <h2>{s.h}</h2>
+            <p set:html={mark(s.p)} />
+            {s.stickers && <div class="mini-stickers">{institutions.map(x =>
+              <img src={asset(`stickers/${x.slug}.webp`)} alt={x.name} title={x.name} width="480" height="480" loading="lazy" />)}</div>}
+          </li>))}
+        </ol>
+        {p.tips && <aside class="tips"><h2>{p.tipsH}</h2>
+          <ul class="points">{p.tips.map((x: string) => <li set:html={mark(x)} />)}</ul></aside>}
+        <p class="cta"><a class="btn" href={url(slugs.register)}>{t.ui.register}</a></p></>}
       {key === 'map' && <div id="map" data-points={JSON.stringify(pts)} data-map-link={t.ui.mapLink} data-web-link={t.ui.webLink}></div>}
       {key === 'partners' && (
         <ul class="logos">{institutions.map(x => (

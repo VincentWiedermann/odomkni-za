@@ -15,7 +15,7 @@ export default {
     home: {
       title: site.name,
       lead: 'A city game for first-year students: visit cultural venues in Žilina, complete tasks and collect stickers.',
-      stepsH: 'How it works',
+      stepsH: 'How it works', stepsMore: 'All the steps in detail',
       steps: [
         { h: 'Join', p: `Pick up your ${card} to collect your stickers in.` },
         { h: 'Visit the stations', p: 'Cultural institutions and landmarks in Žilina.' },
@@ -28,11 +28,23 @@ export default {
       sections: [
         { h: 'Why a game', p: 'Getting to know culture and history doesn’t have to be passive. A game turns it into an experience and a chance to meet new people.' },
         { h: 'Who is behind it', p: 'Students of the Institute of Mediamatics and Cultural Heritage, University of Žilina, together with the city’s cultural institutions.' }] },
-    how: { title: 'How it works', lead: 'Passport, stations, tasks and stickers.',
-      sections: [
-        { h: 'The passport', p: `Every participant gets a ${card} with spaces for stickers and a QR code linking to this website.` },
-        { h: 'Stations and tasks', p: 'At each station you complete a task and get a sticker with that institution’s motif.' },
-        { h: 'The winner', p: 'The winner is whoever completes all tasks in the shortest time and hands in the completed passport.' }] },
+    how: { title: 'How it works', lead: 'From picking up your passport to the main prize – the whole game in six steps.',
+      journey: [
+        { h: 'Pick up your passport', p: 'You pick up your player passport in person. {How to do it|register}' },
+        { h: 'Visit the stations', p: 'Five cultural institutions in the centre of Žilina are waiting for you. You choose the order, just come during their opening hours. You’ll find them all on the {map|map}.' },
+        { h: 'Complete the task', p: 'At each station there’s a question, a puzzle or a detail to find. Keep your phone in your pocket, you can’t use it while solving tasks. If you get it wrong, you can try again.' },
+        { h: 'Collect stickers', p: 'For a correct answer you get the station’s sticker to put in your passport. Your goal is to collect all five.', stickers: true },
+        { h: 'Hand in your passport', p: 'Once you have all the stickers, hand your passport in to the organisers. The time is recorded to the minute.' },
+        { h: 'Win', p: 'The first person to hand in a complete passport wins the main prize. Everyone who finishes the game gets a certificate, and we’ll give your passport back as a souvenir once the results are in.', prize: true }
+      ],
+      tipsH: 'Good to know',
+      tips: [
+        'You can visit the stations with friends, but everyone needs their own passport.',
+        'If a station charges admission, you get a discount when you show your passport.',
+        'Follow each institution’s visitor rules and the instructions of its staff.',
+        'You’ll find all the details on the {Rules|rules} page.'
+      ],
+      sections: [] },
     rules: { title: 'Rules', lead: `Rules of the ${site.name} competition.`,
       sections: [
         { h: '1. Organisers and purpose of the competition', items: [

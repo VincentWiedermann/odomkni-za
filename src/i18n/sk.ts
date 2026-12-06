@@ -13,7 +13,7 @@ export default {
     home: {
       title: site.name,
       lead: 'Mestská hra pre prvákov: navštív kultúrne miesta v Žiline, splň úlohy a zbieraj nálepky.',
-      stepsH: 'Ako to funguje',
+      stepsH: 'Ako to funguje', stepsMore: 'Všetky kroky podrobne',
       steps: [
         { h: 'Zapoj sa', p: 'Vyzdvihni si súťažnícky pas, do ktorého budeš zbierať nálepky.' },
         { h: 'Navštív stanovištia', p: 'Kultúrne inštitúcie a pamiatky v Žiline.' },
@@ -26,11 +26,24 @@ export default {
       sections: [
         { h: 'Prečo hra', p: 'Spoznávanie kultúry a histórie nemusí byť pasívne. Hra z nej robí zážitok a príležitosť spoznať nových ľudí.' },
         { h: 'Kto za tým stojí', p: 'Študenti Ústavu mediamatiky a kultúrneho dedičstva ŽU v spolupráci s kultúrnymi inštitúciami mesta.' }] },
-    how: { title: 'Ako to funguje', lead: 'Súťažnícky pas, stanovištia, úlohy a nálepky.',
-      sections: [
-        { h: 'Súťažnícky pas', p: 'Každý účastník dostane súťažnícky pas s miestami na nálepky a QR kódom na tento web.' },
-        { h: 'Stanovištia a úlohy', p: 'Na každom stanovišti splníš úlohu a získaš nálepku s motívom danej inštitúcie.' },
-        { h: 'Víťaz', p: 'Vyhráva ten, kto v najkratšom čase splní všetky úlohy a odovzdá vyplnený pas.' }] },
+    // Ako to funguje: journey = kroky hry (stickers: true = ukáže nálepky, prize: true = zvýraznený krok), tips = „Dobré vedieť“
+    how: { title: 'Ako to funguje', lead: 'Od vyzdvihnutia pasu až po hlavnú cenu – celá hra v šiestich krokoch.',
+      journey: [
+        { h: 'Vyzdvihni si pas', p: 'Súťažnícky pas si vyzdvihneš osobne. {Ako na to|register}' },
+        { h: 'Navštív stanovištia', p: 'Čaká ťa 5 kultúrnych inštitúcií v centre Žiliny. Poradie si zvolíš sám, len prídi počas ich otváracích hodín. Všetky nájdeš na {mape|map}.' },
+        { h: 'Splň úlohu', p: 'Na každom stanovišti ťa čaká otázka, hádanka alebo hľadanie detailu. Mobil nechaj vo vrecku, pri riešení ho nemôžeš používať. Ak sa pomýliš, môžeš to skúsiť znova.' },
+        { h: 'Zbieraj nálepky', p: 'Za správne riešenie dostaneš nálepku stanovišťa a nalepíš si ju do pasu. Tvojím cieľom je mať všetkých päť.', stickers: true },
+        { h: 'Odovzdaj pas', p: 'Keď máš všetky nálepky, odovzdaj pas organizátorom. Čas odovzdania sa zapíše s presnosťou na minútu.' },
+        { h: 'Vyhraj', p: `Kto prvý odovzdá kompletný pas, vyhráva hlavnú cenu. Každý, kto hru dokončí, dostane certifikát a pas mu po vyhodnotení vrátime na pamiatku.`, prize: true }
+      ],
+      tipsH: 'Dobré vedieť',
+      tips: [
+        'Na stanovištia môžeš ísť s kamarátmi, každý však potrebuje vlastný pas.',
+        'Ak sa na stanovišti platí vstupné, po ukázaní pasu máš zľavu.',
+        'Dodržiavaj návštevný poriadok inštitúcií a pokyny ich zamestnancov.',
+        'Všetky podrobnosti nájdeš na stránke {Pravidlá|rules}.'
+      ],
+      sections: [] },
     // Pravidlá: items = číslovaný zoznam, list = odrážky, p/after = odsek pred/za zoznamom.
     // Text v [hranatých zátvorkách] je nedoplnený údaj a na stránke sa zvýrazní.
     rules: { title: 'Pravidlá', lead: `Pravidlá súťaže ${site.name}.`,

@@ -47,6 +47,21 @@ nav a.btn { color: var(--bg); }
 .prize { background: var(--green); color: var(--bg); border-radius: 1.5rem; padding: 1.75rem; margin: 2rem auto; width: calc(100% - 2.5rem); max-width: calc(var(--wrapw) - 2.5rem); }
 .prize h2 { margin-top: 0; color: var(--coral); }
 .page { padding-block: 2.5rem; }
+.more { margin-top: 1rem; font: 600 1rem var(--font-head); }
+/* Ako to funguje: kroky ako trasa mestom (čerkovaná čiara spája čísla krokov) */
+.journey { list-style: none; padding: 0; margin: 2rem 0 0; max-width: 46rem; display: grid; gap: 1.25rem; counter-reset: j; }
+.journey li { counter-increment: j; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.25rem 1.25rem 1.25rem 4.75rem; }
+.journey li::before { content: counter(j); position: absolute; left: 1.1rem; top: 1.05rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--coral); color: var(--green); font: 800 1.25rem var(--font-head); z-index: 1; }
+.journey li:not(:last-child)::after { content: ''; position: absolute; left: 2.35rem; top: 3.65rem; bottom: -1.3rem; border-left: 2px dashed var(--green); }
+.journey h2 { margin: 0 0 .35rem; font-size: 1.25rem; } .journey p { margin: 0; }
+.journey .win { background: var(--green); border-color: var(--green); color: var(--bg); box-shadow: 5px 5px 0 var(--coral); }
+.journey .win h2 { color: var(--coral); } .journey .win a { color: var(--bg); }
+.mini-stickers { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.mini-stickers img { width: 3.6rem; height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); transform: rotate(-5deg); }
+.mini-stickers img:nth-child(2n) { transform: rotate(4deg); }
+.tips { max-width: 46rem; margin-top: 2rem; padding: 1.25rem 1.5rem; border: 2px dashed var(--sage); border-radius: 1.25rem; }
+.tips h2 { margin-top: 0; font-size: 1.25rem; } .tips .points { margin-bottom: 0; }
+.cta { margin-top: 2rem; }
 .points { max-width: 62ch; padding-left: 1.5rem; } .points li { margin: .45rem 0; padding-left: .25rem; }
 mark.todo { background: #ffe0e2; color: inherit; padding: 0 .2em; border-radius: .25em; }
 .grid { list-style: none; padding: 0; display: grid; gap: 1rem; }
