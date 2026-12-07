@@ -39,6 +39,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
   Zobrazujú sa v páse „V spolupráci s“ nad pätičkou (`Base.astro`, okrem stránky Partneri) a v mriežke na stránke Partneri.
   Veľkosť počíta `src/data/logoSize.ts` podľa rovnakej plochy, nie výšky (široké aj štvorcové logá pôsobia rovnako veľké).
 - `design/logos-original/`: pôvodné logá zo stránok inštitúcií (nenasadzujú sa), prevod robí `design/convert-logos.cjs`.
+- `design/stickers-original/`: pôvodné PNG nálepky (nenasadzujú sa), prevod do `public/stickers/` robí `design/convert-stickers.cjs`.
 
 ## Konvencie
 - Adresy vždy končia lomkou (`trailingSlash: 'always'`), interné odkazy tvor cez `href()`, obrázky z `public/` cez `asset()`.
