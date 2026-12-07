@@ -12,12 +12,13 @@ Adresy stránok vždy končia lomkou, napr. `/mapa/` alebo `/uk/mapa/`. Tak ich 
 ## Kde čo upravovať
 | Chcem zmeniť | Súbor |
 |---|---|
-| názov, cenu, kontakty na vydávanie pasov, e-mail, adresy stránok, zoznam jazykov | `src/config.ts` |
+| názov, kontakty na vydávanie pasov, e-mail, adresy stránok, zoznam jazykov | `src/config.ts` |
 | farby a písmo (brand) | `src/styles/global.css`, blok `:root` na začiatku |
 | slovenské texty stránok | `src/i18n/sk.ts` |
 | anglické texty | `src/i18n/en.ts` |
 | ukrajinské texty | `src/i18n/uk.ts` |
 | inštitúcie a súradnice na mape | `src/data/institutions.ts` |
+| ceny (zoznam výhier) | `src/i18n/sk.ts` (a `en.ts`, `uk.ts`), blok `prizes` |
 | hlavička, päta, menu, prepínač jazykov | `src/layouts/Base.astro` |
 | štruktúra a vzhľad stránok | `src/pages/[...slug].astro` |
 | stránka „nenašlo sa“ (404) | `src/pages/404.astro` |

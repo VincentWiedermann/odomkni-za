@@ -3,7 +3,7 @@
 ## O projekte
 Školský tímový projekt (Ústav mediamatiky a kultúrneho dedičstva, Žilinská univerzita).
 Mestská hra pre prvákov: účastník dostane „súťažnícky pas“, navštívi kultúrne inštitúcie v Žiline,
-na každej splní úlohu a získa nálepku. Kto splní všetky ako prvý, vyhráva (cena 200 €, zatiaľ nepotvrdená).
+na každej splní úlohu a získa nálepku. Prví traja s kompletným pasom získajú ceny (víťaz Zlatý kľúč k Žiline), darček dostane každý účastník.
 Pracovný názov bol „SpotPass“, finálny názov je „Odomkni Žilinu“.
 
 Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldov palác, Mestské divadlo, Dom umenia Fatra.
@@ -23,7 +23,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - `npm audit fix --force` nespúšťaj bez súhlasu používateľa.
 
 ## Štruktúra
-- `src/config.ts`: názov, cena, kontakty na vyučujúcich, ktorí vydávajú súťažnícke pasy (`passContacts`), e-mail, zoznam jazykov (`ready`), adresy stránok (`slugs`).
+- `src/config.ts`: názov, kontakty na vyučujúcich, ktorí vydávajú súťažnícke pasy (`passContacts`), e-mail, zoznam jazykov (`ready`), adresy stránok (`slugs`).
 - `src/i18n/sk.ts`: slovenské texty, referenčný jazyk.
 - `src/i18n/en.ts`, `uk.ts`: preklady `sk.ts` (rovnaká štruktúra). Pri zmene slovenského textu uprav aj ich. UK preklad je strojový, pred `ready: true` ho musí skontrolovať rodený hovorca.
 - `src/i18n/placeholder.ts`: pomocník `placeholderLanguage` pre budúci nový jazyk bez prekladu (EN a UK ho už nepoužívajú).
@@ -32,6 +32,7 @@ Potvrdené inštitúcie: Nová synagóga, Považská galéria umenia, Rosenfeldo
 - `src/layouts/Base.astro`: hlavička, mobilné bočné menu, prepínač jazykov SK/EN/UK, päta.
 - `src/pages/[...slug].astro`: všetky stránky a detaily inštitúcií pre všetky jazyky.
 - `src/pages/404.astro`: stránka „nenašlo sa“.
+- `src/components/Prizes.astro`: ceny (pódium 1.–3. miesto + darčeky pre všetkých) na úvode a v Ako to funguje. Texty v `ui.prizes` v i18n súboroch, ikony sú vektorové SVG.
 - `src/styles/global.css`: brand v bloku `:root`.
 - `public/logo.png`, `public/favicon.png`, `public/stickers/<slug>.webp` (480×480, okrúhle, priehľadné pozadie).
 - `public/partners/<slug>.svg|webp`: logá partnerov (súbor uvedený v `logo` v `institutions.ts`). SVG ponechané, rastre ako priehľadné WebP s výškou max. 240 px.

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Prizes from '../components/Prizes.astro';
 import { institutions } from '../data/institutions';
 import { logoSize } from '../data/logoSize';
 import { site, slugs, languages } from '../config';
@@ -53,7 +54,7 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
     {p.steps && <section class="wrap"><h2>{p.stepsH}</h2>
       <ol class="steps">{p.steps.map((s: any) => <li><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
       {p.stepsMore && <p class="more"><a href={url(slugs.how)}>{p.stepsMore} →</a></p>}</section>}
-    {p.prize && <section class="wrap prize"><h2>{p.prize.h}</h2><p>{p.prize.p}</p></section>}
+    {t.ui.prizes && <Prizes data={t.ui.prizes} />}
   </>) : (
     <section class="wrap page">
       <h1>{p.title}</h1>
@@ -74,6 +75,7 @@ const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: 
               <img src={asset(`stickers/${x.slug}.webp`)} alt={x.name} title={x.name} width="480" height="480" loading="lazy" />)}</div>}
           </li>))}
         </ol>
+        {t.ui.prizes && <Prizes data={t.ui.prizes} inPage />}
         {p.tips && <aside class="tips"><h2>{p.tipsH}</h2>
           <ul class="points">{p.tips.map((x: string) => <li set:html={mark(x)} />)}</ul></aside>}
         <p class="cta"><a class="btn" href={url(slugs.register)}>{t.ui.register}</a></p></>}

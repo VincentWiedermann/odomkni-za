@@ -9,6 +9,56 @@ export default {
     partnersH: 'In cooperation with',
     ph: 'Coming soon.', menu: 'Menu', langs: 'Language',
     notFound: { title: 'Page not found', lead: 'The address is wrong or the page no longer exists.', home: 'Back to home' },
+    // Ceny (úvod a Ako to funguje): places = 1.–3. miesto, all = darčeky pre všetkých
+    prizes: {
+      h: 'What you can win',
+      places: [
+        {
+          place: '1st place',
+          title: 'Golden Key to Žilina',
+          items: [
+            '2 theatre tickets',
+            'guided tour of Rosenfeldov palác',
+            'dinner voucher for Izakaya',
+            'laundry perfume',
+            'socks',
+            'beanie',
+            'balm',
+            'hip flask',
+            'thermos',
+            'sweets'
+          ]
+        },
+        {
+          place: '2nd place',
+          items: [
+            '2 theatre tickets',
+            'dinner voucher for Streetfoodie',
+            'sweets',
+            'laundry perfume',
+            'bookmark',
+            'socks'
+          ]
+        },
+        {
+          place: '3rd place',
+          items: [
+            '2 theatre tickets',
+            'sweets',
+            'laundry perfume',
+            'bookmark',
+            'socks'
+          ]
+        }
+      ],
+      all: {
+        h: 'Gifts for all participants',
+        items: [
+          'bookmark',
+          'sweets'
+        ]
+      }
+    },
     footer: 'A project of the Institute of Mediamatics and Cultural Heritage, University of Žilina.'
   },
   pages: {
@@ -21,8 +71,7 @@ export default {
         { h: 'Visit the stations', p: 'Cultural institutions and landmarks in Žilina.' },
         { h: 'Complete the task', p: 'A question or a puzzle is waiting for you at every station.' },
         { h: 'Collect stickers', p: 'For every completed task you get a sticker for your passport.' }
-      ],
-      prize: { h: 'Main prize', p: `The first person to complete all tasks wins ${site.prize} (amount still to be confirmed). Everyone who finishes gets a certificate.` }
+      ]
     },
     about: { title: 'About', lead: `${site.name} (Unlock Žilina) helps first-year students find their way around Žilina and discover its cultural heritage through a game.`,
       sections: [
@@ -35,7 +84,7 @@ export default {
         { h: 'Complete the task', p: 'At each station there’s a question, a puzzle or a detail to find. Keep your phone in your pocket, you can’t use it while solving tasks. If you get it wrong, you can try again.' },
         { h: 'Collect stickers', p: 'For a correct answer you get the station’s sticker to put in your passport. Your goal is to collect all five.', stickers: true },
         { h: 'Hand in your passport', p: 'Once you have all the stickers, hand your passport in to the organisers. The time is recorded to the minute.' },
-        { h: 'Win', p: 'The first person to hand in a complete passport wins the main prize. Everyone who finishes the game gets a certificate, and we’ll give your passport back as a souvenir once the results are in.', prize: true }
+        { h: 'Win', p: 'The first three people to hand in a complete passport win prizes, and the winner also gets the Golden Key to Žilina. Everyone who finishes the game gets a certificate, and we’ll give your passport back as a souvenir once the results are in.', prize: true }
       ],
       tipsH: 'Good to know',
       tips: [

@@ -7,6 +7,56 @@ export default {
     partnersH: 'V spolupráci s',
     ph: 'Doplníme.', menu: 'Menu', langs: 'Jazyk',
     notFound: { title: 'Stránka sa nenašla', lead: 'Adresa je nesprávna alebo stránka už neexistuje.', home: 'Späť na úvod' },
+    // Ceny (úvod a Ako to funguje): places = 1.–3. miesto, all = darčeky pre všetkých
+    prizes: {
+      h: 'Čo môžeš vyhrať',
+      places: [
+        {
+          place: '1. miesto',
+          title: 'Zlatý kľúč k Žiline',
+          items: [
+            '2 vstupenky do divadla',
+            'komentovaná prehliadka v Rosenfeldovom paláci',
+            'voucher na večeru do Izakaya',
+            'parfém na pranie',
+            'ponožky',
+            'čiapka',
+            'balzam',
+            'ploskačka',
+            'termoska',
+            'sladkosti'
+          ]
+        },
+        {
+          place: '2. miesto',
+          items: [
+            '2 vstupenky do divadla',
+            'voucher na večeru do Streetfoodie',
+            'sladkosti',
+            'parfém na pranie',
+            'záložka',
+            'ponožky'
+          ]
+        },
+        {
+          place: '3. miesto',
+          items: [
+            '2 vstupenky do divadla',
+            'sladkosti',
+            'parfém na pranie',
+            'záložka',
+            'ponožky'
+          ]
+        }
+      ],
+      all: {
+        h: 'Darčeky pre všetkých účastníkov',
+        items: [
+          'záložka',
+          'sladkosti'
+        ]
+      }
+    },
     footer: 'Projekt Ústavu mediamatiky a kultúrneho dedičstva, Žilinská univerzita v Žiline.'
   },
   pages: {
@@ -19,8 +69,7 @@ export default {
         { h: 'Navštív stanovištia', p: 'Kultúrne inštitúcie a pamiatky v Žiline.' },
         { h: 'Splň úlohu', p: 'Na každom stanovišti čaká otázka alebo hádanka.' },
         { h: 'Zbieraj nálepky', p: 'Za každú splnenú úlohu dostaneš nálepku do pasu.' }
-      ],
-      prize: { h: 'Hlavná cena', p: `Kto splní všetky úlohy ako prvý, vyhráva ${site.prize} (suma sa ešte potvrdí). Úspešní účastníci dostanú certifikát.` }
+      ]
     },
     about: { title: 'O projekte', lead: `${site.name} pomáha prvákom zorientovať sa v Žiline a objaviť jej kultúrne dedičstvo cez hru.`,
       sections: [
@@ -34,7 +83,7 @@ export default {
         { h: 'Splň úlohu', p: 'Na každom stanovišti ťa čaká otázka, hádanka alebo hľadanie detailu. Mobil nechaj vo vrecku, pri riešení ho nemôžeš používať. Ak sa pomýliš, môžeš to skúsiť znova.' },
         { h: 'Zbieraj nálepky', p: 'Za správne riešenie dostaneš nálepku stanovišťa a nalepíš si ju do pasu. Tvojím cieľom je mať všetkých päť.', stickers: true },
         { h: 'Odovzdaj pas', p: 'Keď máš všetky nálepky, odovzdaj pas organizátorom. Čas odovzdania sa zapíše s presnosťou na minútu.' },
-        { h: 'Vyhraj', p: `Kto prvý odovzdá kompletný pas, vyhráva hlavnú cenu. Každý, kto hru dokončí, dostane certifikát a pas mu po vyhodnotení vrátime na pamiatku.`, prize: true }
+        { h: 'Vyhraj', p: 'Prví traja, ktorí odovzdajú kompletný pas, získajú ceny a víťaz aj Zlatý kľúč k Žiline. Každý, kto hru dokončí, dostane certifikát a pas mu po vyhodnotení vrátime na pamiatku.', prize: true }
       ],
       tipsH: 'Dobré vedieť',
       tips: [

@@ -2,7 +2,6 @@
 export const site = {
   name: 'Odomkni Žilinu',       // názov projektu
   card: 'súťažnícky pas',      // názov fyzického pasu (v EN/UK sa uvádza v zátvorke)
-  prize: '200 €',               // hlavná cena (ešte nepotvrdená)
   // kto vydáva súťažnícke pasy (zobrazí sa na stránke Zapojenie; titul „prof.“ je v textoch jazyka)
   passContacts: [
     { name: 'Dudáš', email: 'milos.dudas@umkd.uniza.sk' },
