@@ -29,10 +29,11 @@ const sections: any[] = p.sections ?? [];
 // Úprava textov z i18n súborov:
 // [text] = ešte nedoplnený údaj, zvýrazní sa, aby bol na stránke vidieť
 // {text|kľúč} = odkaz na inú stránku webu, napr. {pravidlá|rules} -> odkaz na stránku Pravidlá v danom jazyku
+// {text|kľúč#kotva} = odkaz na časť stránky, napr. {ceny|how#ceny} -> sekcia Ceny na stránke Ako to funguje
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const mark = (s: string) => esc(s)
   .replace(/\[([^\]]+)\]/g, '<mark class="todo">[$1]</mark>')
-  .replace(/\{([^|}]+)\|(\w+)\}/g, (_, text, k) => `<a href="${url(slugs[k as keyof typeof slugs])}">${text}</a>`);
+  .replace(/\{([^|}]+)\|(\w+)(#[\w-]+)?\}/g, (_, text, k, hash = '') => `<a href="${url(slugs[k as keyof typeof slugs])}${hash}">${text}</a>`);
 // Odkaz do Google Máp na presné súradnice inštitúcie
 const mapsUrl = (x: any) => `https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}`;
 const pts = institutions.map(x => ({ name: x.name, lat: x.lat, lng: x.lng, img: asset(`stickers/${x.slug}.webp`), url: instUrl(x.slug),

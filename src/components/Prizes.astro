@@ -5,7 +5,7 @@
 const { data, inPage = false } = Astro.props;
 const medal = { 2: 'var(--silver)', 3: 'var(--bronze)' } as Record<number, string>;
 ---
-<section class:list={['prizes', { wrap: !inPage }]}>
+<section id="ceny" class:list={['prizes', { wrap: !inPage }]}>
   <h2>{data.h}</h2>
   <div class="podium">
     {data.places.map((pl: any, i: number) => (

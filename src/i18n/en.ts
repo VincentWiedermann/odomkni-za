@@ -132,8 +132,8 @@ export default {
           'A participant who picks up their passport later competes with the same start time as everyone else.',
           'Once the results are decided, participants get their passport back as a souvenir of the game.'] },
         { h: '7. Prizes and results', items: [
-          'The main prize [€200, form: cash / voucher / bank transfer] goes to the first participant to hand in a complete passport.',
-          'Every participant who hands in a complete passport before the end of the competition receives a certificate [and a small themed gift].',
+          'Prizes go to the first three participants to hand in a complete passport. You’ll find the list of prizes on the {How it works|how#ceny} page.',
+          'Every participant who hands in a complete passport before the end of the competition receives a certificate. The gifts for all participants are listed on the {How it works|how#ceny} page.',
           'If two or more participants hand in their passports in the same minute, a tie-break question decides. If that does not settle it, lots are drawn.',
           'The organisers will publish the results on the project website and social media by [date]. The winner’s name will only be published with their consent.',
           'The organisers will contact the winner by email. If the prize is not claimed within [14 days], it passes to the next participant in the ranking.',

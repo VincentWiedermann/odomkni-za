@@ -133,8 +133,8 @@ export default {
           'Účastník, ktorý si pas vyzdvihne neskôr, súťaží s rovnakým časom začiatku ako ostatní.',
           'Po vyhodnotení dostane účastník pas späť ako spomienku na hru.'] },
         { h: '7. Výhry a vyhodnotenie', items: [
-          'Hlavnú cenu [200 €, forma: hotovosť / poukaz / prevod na účet] získa účastník, ktorý ako prvý odovzdá kompletný pas.',
-          'Každý účastník, ktorý odovzdá kompletný pas do konca súťaže, dostane certifikát [a malú tematickú odmenu].',
+          'Ceny získajú traja účastníci, ktorí ako prví odovzdajú kompletný pas. Prehľad cien nájdeš na stránke {Ako to funguje|how#ceny}.',
+          'Každý účastník, ktorý odovzdá kompletný pas do konca súťaže, dostane certifikát. Darčeky pre všetkých účastníkov sú uvedené na stránke {Ako to funguje|how#ceny}.',
           'Ak dvaja alebo viacerí účastníci odovzdajú pas v rovnakej minúte, rozhodne doplňujúca otázka. Ak ani tá nerozhodne, rozhodne žreb.',
           'Výsledky organizátori zverejnia na webe a sociálnych sieťach projektu do [dátum]. Meno víťaza zverejnia len s jeho súhlasom.',
           'Víťaza organizátori kontaktujú e-mailom. Ak si cenu neprevezme do [14 dní], cena pripadne ďalšiemu účastníkovi v poradí.',
